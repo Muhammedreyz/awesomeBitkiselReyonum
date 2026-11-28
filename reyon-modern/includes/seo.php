@@ -16,30 +16,29 @@ defined( 'ABSPATH' ) || exit;
 function reyon_modern_seo_cat_copy() {
 	return array(
 		'shop'  => array(
-			'title' => 'Bitkisel Macun Mağazası | Sidra Bitkisel',
-			'desc'  => 'Sidra bitkisel karışımlı macunlar: 240 g kavanoz, 3\'lü ve 6\'lı avantajlı paketler, 43 g küçük boy ve 12 g stick. Kapıda nakit veya kartla ödeme.',
-			'intro' => 'Sidra Bitkisel\'in tüm ürünleri burada: 240 g bitkisel karışımlı macunlar, adet başı daha uygun 3\'lü ve 6\'lı paketler, ilk deneme için 43 g küçük boy ve yanınızda taşıyabileceğiniz 12 g tek kullanımlık stickler. Siparişinizi kapıda nakit ya da kartla ödeyebilirsiniz.',
+			'title' => 'Bitkisel Macun Reyonu: Sidra ve Mysem | Bitkisel Reyonum',
+			'desc'  => 'Bitkisel Reyonum mağazası: Sidra Maximum Power, Power Plus ve Mysem Life macunları; 240 g kavanoz, 3\'lü ve 6\'lı paket, 43 g ve stick. Kapıda ödeme.',
+			'intro' => 'Reyonumuzda Sidra ve Mysem\'in bitkisel karışımlı macunlarının tamamı var: 240 g kavanozlar, adet başı daha hesaplı 3\'lü ve 6\'lı paketler, tanışmak için 43 g küçük boylar ve çantada taşınan 12 g stick\'ler. Ödemeyi kapıda nakit ya da kartla yapabilirsiniz.',
 		),
 		'macun' => array(
-			'title' => 'Kuvvet Macunu ve Bitkisel Macunlar 240 g | Sidra Bitkisel',
-			'desc'  => 'Kuvvet macunu olarak da bilinen Sidra bitkisel karışımlı macunlar 240 g: Maximum Power, Power Plus, Mysem Life Plus+, Mor ve Red. Kapıda ödeme.',
-			'intro' => 'Halk arasında kuvvet macunu olarak da bilinen bitkisel karışımlı macunlarımızın 240 g kavanozları: Maximum Power, Maximum Power Plus, Mysem Life Plus+, Sidra Mor ve Sidra Red. İçerikler ürüne göre değişir; her ürün sayfasında tam içerik listesi ve kullanım bilgisi var.',
-			'blog'  => 'kuvvet-macunu-nedir',
+			'title' => 'Kuvvet Macunu Çeşitleri 240 g | Bitkisel Reyonum',
+			'desc'  => 'Kuvvet macunu olarak bilinen bitkisel karışımlı macunlar 240 g: Sidra Maximum Power, Power Plus, Mysem Life Plus+, Mor ve Red. Kapıda nakit veya kartla ödeme.',
+			'intro' => 'Halk arasında kuvvet macunu diye bilinen bitkisel karışımlı macunların 240 gramlık kavanozları bu reyonda: Sidra Maximum Power, Maximum Power Plus, Mysem Life Plus+, Sidra Mor ve Sidra Red. Her ürünün içeriği ve kullanım önerisi kendi sayfasında yazılıdır.',
 		),
 		'paket' => array(
-			'title' => 'Avantajlı Macun Paketleri: 3\'lü ve 6\'lı | Sidra Bitkisel',
-			'desc'  => 'Sidra bitkisel macunlarda 3\'lü pakette %8, 6\'lı pakette %15 adet başı avantaj. Aynı ürün, daha uygun fiyat; kapıda nakit veya kartla ödeme.',
-			'intro' => 'Düzenli kullananlar için aynı ürünün paketleri: 3\'lü pakette adet başı %8, 6\'lı pakette %15 daha uygun. Üstü çizili fiyat, aynı sayıda tekli kavanozun toplamıdır.',
+			'title' => 'Macun Paketleri 3\'lü ve 6\'lı: Adet Başı Daha Ucuz | Bitkisel Reyonum',
+			'desc'  => 'Sidra ve Mysem macunlarında 3\'lü ve 6\'lı paketler: adet başı daha düşük fiyat, kargo bedava. Kapıda nakit veya kartla ödeme, özenli paketleme.',
+			'intro' => 'Düzenli kullananlar için aynı macunun 3\'lü ve 6\'lı paketleri. Üstü çizili fiyat, aynı sayıda kavanozu tek tek almanın toplamıdır; paketle aldığınızda aradaki fark cebinizde kalır.',
 		),
 		'kucuk' => array(
-			'title' => 'Küçük Boy Bitkisel Macun 43 g | Sidra Bitkisel',
-			'desc'  => 'Sidra bitkisel karışımlı macunların 43 g küçük boyu: ürünü ilk kez deneyecekler için ideal. Maximum Power, Mysem Life ve Sidra Mor. Kapıda ödeme.',
-			'intro' => 'Ürünü ilk kez deneyecekseniz 43 g küçük boyla başlayabilirsiniz. Beğendiğiniz ürünün 240 g kavanozu ve avantajlı paketleri de mağazada.',
+			'title' => '43 g Küçük Boy Macunlar: Denemelik | Bitkisel Reyonum',
+			'desc'  => 'Sidra Maximum Power, Sidra Mor ve Mysem Life macunlarının 43 g denemelik küçük boyları. İlk kez alacaklar için uygun fiyat, kapıda ödeme.',
+			'intro' => 'Bir macunu ilk kez alacaksanız 43 gramlık küçük boyla başlayın. Beğendiğinizde aynı ürünün 240 g kavanozu ve avantajlı paketleri de reyonumuzda.',
 		),
 		'stick' => array(
-			'title' => 'Tek Kullanımlık Macun Stick 12 g | Sidra Bitkisel',
-			'desc'  => 'Sidra bitkisel karışımlı macunun 12 g tek kullanımlık stickleri: 10\'lu kutu veya siparişinize ek tek stick. Taşıması kolay, kapıda ödeme.',
-			'intro' => 'Kavanoz yerine tek seferlik 12 g stick: çantada, cepte ya da seyahatte taşıması kolay. 10\'lu kutu olarak veya siparişinize ek tek stick olarak alabilirsiniz.',
+			'title' => 'Tek Kullanımlık Macun Stick 12 g x 10 | Bitkisel Reyonum',
+			'desc'  => 'Maximum Power, Power Plus, Sidra Red ve Mysem Life Plus+ macunlarının 12 g tek kullanımlık stick\'leri: 10\'lu kutu. Kaşık gerektirmez, kapıda ödeme.',
+			'intro' => 'Kavanoz açmadan, kaşık kullanmadan: 12 gramlık tek kullanımlık stick\'ler çantada ve seyahatte pratiktir. 10\'lu kutu olarak alabilir, tek stick\'i de siparişinize ekleyebilirsiniz.',
 		),
 	);
 }
@@ -74,7 +73,7 @@ function reyon_modern_seo_title( $title ) {
 		return $copy[ $key ]['title'];
 	}
 	if ( is_front_page() && 'tr' === reyon_modern_lang() ) {
-		return 'Sidra Bitkisel Macun | Kuvvet Macunu Resmi Satış Sitesi';
+		return 'Bitkisel Reyonum | Sidra ve Mysem Bitkisel Macun, Kapıda Ödeme';
 	}
 	return $title;
 }
@@ -88,18 +87,18 @@ function reyon_modern_seo_desc( $desc ) {
 	}
 	$tr = 'tr' === reyon_modern_lang();
 	if ( is_front_page() && $tr ) {
-		return 'Sidra Bitkisel resmi satış sitesi: Maximum Power, Power Plus ve Mysem Life bitkisel karışımlı macunlar. 2000\'den beri üretim, kapıda nakit veya kartla ödeme.';
+		return 'Sidra Maximum Power, Power Plus ve Mysem Life macunları tek reyonda. 3\'lü ve 6\'lı paketlerde adet başı daha uygun fiyat, kapıda nakit veya kartla ödeme.';
 	}
 	if ( $tr && is_home() ) {
-		return 'Bitkisel macunlar, kuvvet macunu içerikleri, ginseng, propolis ve keçiboynuzu hakkında sade ve anlaşılır yazılar: Sidra Bitkisel blog.';
+		return 'Bitkisel macunlar, kuvvet macunu içerikleri, ginseng, propolis ve keçiboynuzu hakkında sade ve anlaşılır yazılar: Bitkisel Reyonum bilgi köşesi.';
 	}
 	if ( $tr && is_page() ) {
 		$fixed = array(
-			'siparis-takibi'              => 'Sidra Bitkisel siparişinizin durumunu sipariş numarası ve telefon numaranızla sorgulayın; kargo ve teslimat bilgisini görün.',
-			'mesafeli-satis-sozlesmesi'   => 'Sidra Bitkisel mesafeli satış sözleşmesi: taraflar, ürün ve ödeme bilgileri, teslimat, cayma hakkı ve uyuşmazlık durumunda izlenecek yol.',
-			'iptal-iade-kosullari'        => 'Paketi açılmamış ve yeniden satılabilir durumdaki ürünleri teslimden itibaren 14 gün içinde iade edebilirsiniz. Sidra Bitkisel iptal ve iade koşulları.',
-			'gizlilik-ve-guvenlik-politikasi' => 'Sidra Bitkisel gizlilik ve güvenlik politikası: kişisel verilerinizin nasıl toplandığı, saklandığı ve ödeme güvenliğinin nasıl sağlandığı.',
-			'indirimli-urunler'           => 'Sidra Bitkisel indirimli ürünler: bitkisel karışımlı macunlarda güncel fırsatlar, avantajlı paketler ve kampanyalar. Kapıda ödeme.',
+			'siparis-takibi'              => 'Bitkisel Reyonum siparişinizin durumunu sipariş numarası ve telefon numaranızla sorgulayın; kargo ve teslimat bilgisini görün.',
+			'mesafeli-satis-sozlesmesi'   => 'Bitkisel Reyonum mesafeli satış sözleşmesi: taraflar, ürün ve ödeme bilgileri, teslimat, cayma hakkı ve uyuşmazlık durumunda izlenecek yol.',
+			'iptal-iade-kosullari'        => 'Paketi açılmamış ve yeniden satılabilir durumdaki ürünleri teslimden itibaren 14 gün içinde iade edebilirsiniz. Bitkisel Reyonum iptal ve iade koşulları.',
+			'gizlilik-ve-guvenlik-politikasi' => 'Bitkisel Reyonum gizlilik ve güvenlik politikası: kişisel verilerinizin nasıl toplandığı, saklandığı ve ödeme güvenliğinin nasıl sağlandığı.',
+			'indirimli-urunler'           => 'Bitkisel Reyonum indirimli ürünler: bitkisel karışımlı macunlarda güncel fırsatlar, avantajlı paketler ve kampanyalar. Kapıda ödeme.',
 		);
 		$slug = get_post_field( 'post_name', get_queried_object_id() );
 		if ( isset( $fixed[ $slug ] ) ) {
@@ -171,7 +170,7 @@ function reyon_modern_seo_one_h1( $html ) {
 /** Page heading for the home page (it is all banners and product rails). */
 function reyon_modern_home_h1() {
 	$t = array(
-		'tr' => 'Sidra Bitkisel: bitkisel karışımlı macunlar ve kuvvet macunu',
+		'tr' => 'Bitkisel Reyonum: Sidra ve Mysem bitkisel karışımlı macunlar',
 		'en' => 'Sidra Herbal: herbal mixed pastes',
 		'ru' => 'Sidra Herbal: травяные пасты',
 		'ar' => 'سدرة للأعشاب: معاجين عشبية',
@@ -200,7 +199,7 @@ function reyon_modern_seo_jsonld( $data, $jsonld = null ) {
 		$data,
 		function ( &$v, $key ) {
 			if ( is_string( $v ) && 'url' !== $key && '@id' !== $key && 0 !== strpos( $v, 'http' ) && reyon_modern_has_epi( $v ) ) {
-				$v = false !== strpos( $v, 'Bitkisel Macunlar' ) ? 'Sidra Bitkisel' : reyon_modern_noepi_text( $v, true );
+				$v = false !== strpos( $v, 'Bitkisel Macunlar' ) ? 'Bitkisel Reyonum' : reyon_modern_noepi_text( $v, true );
 			}
 		}
 	);
@@ -214,7 +213,7 @@ function reyon_modern_seo_jsonld( $data, $jsonld = null ) {
 			continue;
 		}
 		if ( in_array( 'Organization', $types, true ) || in_array( 'WebSite', $types, true ) ) {
-			$e['name'] = 'Sidra Bitkisel';
+			$e['name'] = 'Bitkisel Reyonum';
 		}
 		if ( isset( $e['address'] ) && is_array( $e['address'] ) ) {
 			$e['address'] = $addr;
@@ -226,7 +225,7 @@ function reyon_modern_seo_jsonld( $data, $jsonld = null ) {
 			$product = wc_get_product( get_queried_object_id() );
 			if ( $product ) {
 				$e['name']  = $product->get_name();
-				$e['brand'] = array( '@type' => 'Brand', 'name' => 'Sidra Bitkisel' );
+				$e['brand'] = array( '@type' => 'Brand', 'name' => 0 === stripos( $product->get_name(), 'Mysem' ) ? 'Mysem' : 'Sidra' );
 				$gal        = array_filter( array_merge( array( $product->get_image_id() ), $product->get_gallery_image_ids() ) );
 				$imgs       = array();
 				foreach ( array_slice( $gal, 0, 6 ) as $img_id ) {
@@ -259,7 +258,7 @@ function reyon_modern_seo_jsonld( $data, $jsonld = null ) {
 					'shippingDestination' => array( '@type' => 'DefinedRegion', 'addressCountry' => 'TR' ),
 				);
 				if ( isset( $e['offers']['seller']['name'] ) ) {
-					$e['offers']['seller']['name'] = 'Sidra Bitkisel';
+					$e['offers']['seller']['name'] = 'Bitkisel Reyonum';
 				}
 			}
 		}
@@ -347,8 +346,8 @@ function reyon_modern_seo_private_robots( $robots ) {
 add_action( 'template_redirect', 'reyon_modern_seo_old_urls', 1 );
 function reyon_modern_seo_old_urls() {
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
-	if ( preg_match( '#^kategori/(ana-kategori|bitkisel-yaglar|bitkisel-macunlar)(/|$)#', $path, $m ) ) {
-		$to = 'bitkisel-macunlar' === $m[1] ? reyon_modern_cat_url( 'macun' ) : wc_get_page_permalink( 'shop' );
+	if ( preg_match( '#^(?:urun-)?kategori/(ana-kategori|bitkisel-yaglar|bitkisel-macunlar|epimedyumlu-macun)(/|$)#', $path, $m ) ) {
+		$to = in_array( $m[1], array( 'bitkisel-macunlar', 'epimedyumlu-macun' ), true ) ? reyon_modern_cat_url( 'macun' ) : wc_get_page_permalink( 'shop' );
 		wp_safe_redirect( $to, 301 );
 		exit;
 	}
@@ -387,8 +386,8 @@ function reyon_modern_llms_txt() {
 function reyon_modern_llms_txt_send() {
 	$out = get_transient( 'reyon_modern_llms' );
 	if ( false === $out ) {
-		$out  = "# Sidra Bitkisel\n\n";
-		$out .= "> Sidra Bitkisel (Kocaeli, İzmit), 2000 yılından beri bitkisel karışımlı macun üreten bir firmadır. Bu site firmanın resmi satış sitesidir: ürünler Türkiye içine kargo ile gönderilir, ödeme kapıda nakit veya kartla ya da online yapılabilir.\n\n";
+		$out  = "# Bitkisel Reyonum\n\n";
+		$out .= "> Bitkisel Reyonum, Sidra ve Mysem markalı bitkisel karışımlı macunların satıldığı bir online mağazadır. Ürünler Türkiye içine kargo ile gönderilir, ödeme kapıda nakit veya kartla yapılır.\n\n";
 		$out .= "Fiyatlar Türk lirası (TL) ve KDV dahildir; güncel fiyat ve stok için ürün sayfası esas alınır.\n\n";
 		$out .= "## Kategoriler\n\n";
 		$out .= '- [Tüm ürünler](' . wc_get_page_permalink( 'shop' ) . "): mağaza\n";
@@ -484,6 +483,18 @@ function reyon_modern_gone_products() {
 		return;
 	}
 	$path = trim( (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+	// Duplicates retired on bitkiselreyonum.com → the product that replaced them.
+	$moved = array(
+		'sidra-maximum-power-43g-2'                  => 790,
+		'maximum-power-240g-2'                       => 789,
+		'sidra-maximum-power-plus-epimedyumlu-macun' => 1174,
+		'6-adet-mysem-life-240g-macun-16-servis-unisex-orjinal' => 1547,
+		'maximum-power-12gx10-tek-kullanimlik-sachet-macun'     => 1505,
+	);
+	if ( preg_match( '#^urun/([^/]+)/?$#', $path, $mm ) && isset( $moved[ $mm[1] ] ) && 'publish' === get_post_status( $moved[ $mm[1] ] ) ) {
+		wp_safe_redirect( get_permalink( $moved[ $mm[1] ] ), 301 );
+		exit;
+	}
 	if ( preg_match( '#^(?:(en|ru|ar)/)?urun/[^/]+/?$#', $path, $m ) ) {
 		$shop = wc_get_page_permalink( 'shop' );
 		if ( ! empty( $m[1] ) && function_exists( 'pll_get_post' ) ) {

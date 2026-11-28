@@ -92,7 +92,7 @@ function reyon_modern_mkt_install() {
 
 add_filter( 'cron_schedules', 'reyon_modern_mkt_schedules' );
 function reyon_modern_mkt_schedules( $s ) {
-	$s['sm_5min'] = array( 'interval' => 300, 'display' => 'Her 5 dakika (Sidra kampanya)' );
+	$s['sm_5min'] = array( 'interval' => 300, 'display' => 'Her 5 dakika (Reyon kampanya)' );
 	return $s;
 }
 
@@ -192,7 +192,7 @@ img{height:48px;width:auto;margin-bottom:16px}
 h1{font-size:22px;margin:0 0 12px}
 p{font-size:15px;line-height:1.6;color:#5d5a55;margin:0 0 20px}
 button,.b{display:inline-block;border:0;border-radius:10px;padding:13px 22px;font:600 15px Poppins,Arial,sans-serif;cursor:pointer;text-decoration:none}
-.g{background:#dda642;color:#3b2314}.l{background:#fff;color:#5d5a55;border:1px solid #e4ddd2}
+.g{background:#2f7d12;color:#173d22}.l{background:#fff;color:#5d5a55;border:1px solid #e4ddd2}
 form{margin:0 0 12px}
 </style></head>
 <body><div class="w"><div class="c">
@@ -228,7 +228,7 @@ function reyon_modern_mail_html( $a ) {
 	$strip  = $tr ? 'Kapıda <b>nakit veya kartla</b> ödeme' . ( $free_t ? ' &nbsp;·&nbsp; <b>' . esc_html( $free_t ) . '</b> üzeri kargo bedava' : '' ) : 'Cash or card <b>on delivery</b>' . ( $free_t ? ' &nbsp;·&nbsp; free shipping over <b>' . esc_html( $free_t ) . '</b>' : '' );
 	$unsub  = $a['email'] ? reyon_modern_unsub_url( $a['email'] ) : '#';
 	$font   = "Poppins,'Segoe UI',Arial,Helvetica,sans-serif";
-	$btn    = $a['cta'] ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:28px auto 8px"><tr><td style="border-radius:12px;background:#dda642"><a href="' . esc_url( $a['url'] ) . '" style="display:inline-block;padding:15px 34px;font:700 16px ' . $font . ';color:#3b2314;text-decoration:none;border-radius:12px">' . esc_html( $a['cta'] ) . '</a></td></tr></table>' : '';
+	$btn    = $a['cta'] ? '<table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center" style="margin:28px auto 8px"><tr><td style="border-radius:12px;background:#2f7d12"><a href="' . esc_url( $a['url'] ) . '" style="display:inline-block;padding:15px 34px;font:700 16px ' . $font . ';color:#173d22;text-decoration:none;border-radius:12px">' . esc_html( $a['cta'] ) . '</a></td></tr></table>' : '';
 	$perks  = $tr
 		? array( array( 'Kapıda ödeme', 'Nakit veya kartla' ), array( 'Hızlı kargo', $free_t ? $free_t . ' üzeri bedava' : 'Türkiye geneli' ), array( 'Destek hattı', $phone ) )
 		: array( array( 'Pay on delivery', 'Cash or card' ), array( 'Fast shipping', $free_t ? 'Free over ' . $free_t : 'Across Turkey' ), array( 'Support', $phone ) );
@@ -243,15 +243,15 @@ function reyon_modern_mail_html( $a ) {
 <html lang="<?php echo esc_attr( $a['lang'] ); ?>"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="x-apple-disable-message-reformatting">
 <title><?php echo esc_html( $a['title'] ); ?></title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-<style>a{color:#8a5d0f}@media (max-width:620px){.sm-p{padding:24px 20px!important}.sm-h1{font-size:22px!important}}</style>
+<style>a{color:#2a6b10}@media (max-width:620px){.sm-p{padding:24px 20px!important}.sm-h1{font-size:22px!important}}</style>
 </head>
 <body style="margin:0;padding:0;background:#f4f1ec">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#f4f1ec"><?php echo esc_html( $a['pre'] ); ?>&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;&#847;&zwnj;&nbsp;</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f1ec"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px">
-<tr><td style="background:#3b2314;border-radius:16px 16px 0 0;padding:10px 16px;text-align:center;font:12px/1.5 <?php echo $font; // phpcs:ignore ?>;color:#f3e4c6"><?php echo wp_kses_post( $strip ); ?></td></tr>
+<tr><td style="background:#173d22;border-radius:16px 16px 0 0;padding:10px 16px;text-align:center;font:12px/1.5 <?php echo $font; // phpcs:ignore ?>;color:#d6e6d2"><?php echo wp_kses_post( $strip ); ?></td></tr>
 <tr><td style="background:#ffffff;padding:22px 16px 18px;text-align:center;border-bottom:1px solid #efe9df">
-<a href="<?php echo esc_url( $site ); ?>" style="text-decoration:none"><?php if ( $logo ) : ?><img src="<?php echo esc_url( $logo ); ?>" alt="Sidra Bitkisel" height="54" style="height:54px;width:auto;border:0"><?php else : ?><strong style="font:700 22px <?php echo $font; // phpcs:ignore ?>;color:#3b2314">Sidra Bitkisel</strong><?php endif; ?></a>
+<a href="<?php echo esc_url( $site ); ?>" style="text-decoration:none"><?php if ( $logo ) : ?><img src="<?php echo esc_url( $logo ); ?>" alt="Bitkisel Reyonum" height="54" style="height:54px;width:auto;border:0"><?php else : ?><strong style="font:700 22px <?php echo $font; // phpcs:ignore ?>;color:#173d22">Sidra Bitkisel</strong><?php endif; ?></a>
 </td></tr>
 <tr><td class="sm-p" style="background:#ffffff;padding:32px 40px 30px;font:15px/1.65 <?php echo $font; // phpcs:ignore ?>;color:#1d1c1a">
 <h1 class="sm-h1" style="margin:0 0 16px;font:700 26px/1.3 <?php echo $font; // phpcs:ignore ?>;color:#1d1c1a"><?php echo esc_html( $a['title'] ); ?></h1>
@@ -259,11 +259,11 @@ function reyon_modern_mail_html( $a ) {
 <?php echo $btn; // phpcs:ignore ?>
 </td></tr>
 <tr><td style="background:#fbf8f3;border-top:1px solid #efe9df"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><?php echo $perk_h; // phpcs:ignore ?></tr></table></td></tr>
-<tr><td style="background:#3b2314;border-radius:0 0 16px 16px;padding:22px 24px;text-align:center;font:12px/1.7 <?php echo $font; // phpcs:ignore ?>;color:#d9c9ab">
-<strong style="color:#f3e4c6">Sidra Bitkisel</strong> · İzmit / Kocaeli · <?php echo esc_html( $phone ); ?><br>
-<a href="<?php echo esc_url( $site ); ?>" style="color:#dda642;text-decoration:none">bitkiselreyonum.com</a><br><br>
+<tr><td style="background:#173d22;border-radius:0 0 16px 16px;padding:22px 24px;text-align:center;font:12px/1.7 <?php echo $font; // phpcs:ignore ?>;color:#d9c9ab">
+<strong style="color:#d6e6d2">Bitkisel Reyonum</strong> · <?php echo esc_html( $phone ); ?><br>
+<a href="<?php echo esc_url( $site ); ?>" style="color:#2f7d12;text-decoration:none">bitkiselreyonum.com</a><br><br>
 <?php echo esc_html( $why ); ?><br>
-<?php if ( $tr ) : ?>Kampanya ve hatırlatma e-postalarını almak istemiyorsanız <a href="<?php echo esc_url( $unsub ); ?>" style="color:#dda642">abonelikten çıkın</a>.<?php else : ?>Don't want these e-mails? <a href="<?php echo esc_url( $unsub ); ?>" style="color:#dda642">Unsubscribe</a>.<?php endif; ?>
+<?php if ( $tr ) : ?>Kampanya ve hatırlatma e-postalarını almak istemiyorsanız <a href="<?php echo esc_url( $unsub ); ?>" style="color:#2f7d12">abonelikten çıkın</a>.<?php else : ?>Don't want these e-mails? <a href="<?php echo esc_url( $unsub ); ?>" style="color:#2f7d12">Unsubscribe</a>.<?php endif; ?>
 </td></tr>
 </table>
 </td></tr></table>
@@ -419,15 +419,15 @@ function reyon_modern_rn_mail( $email, $name, $code, $amount, $min, $ends, $lang
 		$body .= '<p style="' . $p . '">We have rebuilt our shop to give you a brand-new experience: order in a few taps, pay <strong>cash or card on delivery</strong>, and follow every step of your order in My Account.</p>';
 		$body .= '<p style="' . $p . '">To try it, here is <strong>' . esc_html( $amt ) . ' off your first order</strong>:</p>';
 	} elseif ( $tr ) {
-		$body .= '<p style="' . $p . '">Sidra Bitkisel olarak sitemizi baştan yeniledik: ürünleri bulmak daha kolay, sipariş vermek birkaç dokunuş ve ödemeyi kapıda <strong>nakit ya da kartla</strong> yapabiliyorsunuz.</p>';
+		$body .= '<p style="' . $p . '">Bitkisel Reyonum olarak sitemizi baştan yeniledik: ürünleri bulmak daha kolay, sipariş vermek birkaç dokunuş ve ödemeyi kapıda <strong>nakit ya da kartla</strong> yapabiliyorsunuz.</p>';
 		$body .= '<p style="' . $p . '">Bizi defalarca tercih eden değerli müşterilerimizden biri olarak yenilenmemizi sizinle kutlamak istiyoruz. <strong>Bir sonraki siparişinizde ' . esc_html( $amt ) . ' indirim</strong> kuponunuz hazır:</p>';
 	} else {
-		$body .= '<p style="' . $p . '">We have rebuilt the Sidra Bitkisel shop from the ground up: easier to browse, faster to order, and you can pay <strong>cash or card on delivery</strong>.</p>';
+		$body .= '<p style="' . $p . '">We have rebuilt the Bitkisel Reyonum shop from the ground up: easier to browse, faster to order, and you can pay <strong>cash or card on delivery</strong>.</p>';
 		$body .= '<p style="' . $p . '">As one of our returning customers, we would like to celebrate with you: here is <strong>' . esc_html( $amt ) . ' off your next order</strong>.</p>';
 	}
-	$body .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 6px"><tr><td style="border:2px dashed #dda642;border-radius:14px;background:#fdf6e8;padding:20px;text-align:center">'
-		. '<div style="font:700 34px/1.1 ' . $font . ';color:#3b2314">' . esc_html( $amt ) . '<span style="font-size:16px;font-weight:600"> ' . ( $tr ? 'indirim' : 'off' ) . '</span></div>'
-		. '<div style="margin:12px 0 10px;font:12px ' . $font . ';color:#8a5d0f;letter-spacing:1px;text-transform:uppercase">' . ( $tr ? 'Kupon kodunuz' : 'Your coupon code' ) . '</div>'
+	$body .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="margin:22px 0 6px"><tr><td style="border:2px dashed #2f7d12;border-radius:14px;background:#fdf6e8;padding:20px;text-align:center">'
+		. '<div style="font:700 34px/1.1 ' . $font . ';color:#173d22">' . esc_html( $amt ) . '<span style="font-size:16px;font-weight:600"> ' . ( $tr ? 'indirim' : 'off' ) . '</span></div>'
+		. '<div style="margin:12px 0 10px;font:12px ' . $font . ';color:#2a6b10;letter-spacing:1px;text-transform:uppercase">' . ( $tr ? 'Kupon kodunuz' : 'Your coupon code' ) . '</div>'
 		. '<div style="display:inline-block;background:#ffffff;border:1px solid #ecd9b0;border-radius:10px;padding:10px 22px;font:700 22px/1 \'Courier New\',monospace;letter-spacing:3px;color:#1d1c1a">' . esc_html( $code ) . '</div>'
 		. '<div style="margin-top:12px;font:13px ' . $font . ';color:#5d5a55">' . esc_html( implode( ' · ', $cond ) ) . '</div>'
 		. '</td></tr></table>';
