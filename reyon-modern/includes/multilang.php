@@ -264,7 +264,11 @@ function reyon_modern_translate_products() {
 			$new = ! $p;
 			if ( $new ) {
 				$p = new WC_Product_Simple();
-				$p->set_slug( sanitize_title( reyon_modern_intl_name( 'en', $fp[0], $fp[1] ) ) . ( 'en' === $l ? '' : '-' . $l ) );
+			}
+			// Slug follows the pack size (a 3-pack turned 4-pack gets the new address; WordPress redirects the old one).
+			$want = sanitize_title( reyon_modern_intl_name( 'en', $fp[0], $fp[1] ) ) . ( 'en' === $l ? '' : '-' . $l );
+			if ( $new || ( $p->get_slug() !== $want && 0 !== strpos( $p->get_slug(), $want . '-' ) ) ) {
+				$p->set_slug( $want );
 			}
 			$p->set_name( $name );
 			$p->set_status( 'publish' );

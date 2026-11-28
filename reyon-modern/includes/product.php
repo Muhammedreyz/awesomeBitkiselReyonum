@@ -90,11 +90,11 @@ function reyon_modern_pack_tiles( $product, $members ) {
 		$sv  = sm_pack_saving( $f );
 		$html .= sprintf(
 			'<a class="sm-pack%1$s" role="radio" aria-checked="%2$s" href="%3$s" data-pack="%4$d">%5$s%6$s<span class="sm-pack__nm">%7$s</span><strong class="sm-pack__pr">%8$s</strong><span class="sm-pack__sub">%9$s</span></a>',
-			$best && $best->get_id() === $f->get_id() ? ' is-best' : '',
+			( $best && $best->get_id() === $f->get_id() ? ' is-best' : '' ) . ( 4 === sm_pack( $f ) ? ' is-pop' : '' ),
 			$on ? 'true' : 'false',
 			esc_url( $f->get_permalink() ),
 			$f->get_id(),
-			$best && $best->get_id() === $f->get_id() ? '<span class="sm-pack__best">' . esc_html( sm_t( 'best_value' ) ) . '</span>' : '',
+			$best && $best->get_id() === $f->get_id() ? '<span class="sm-pack__best">' . esc_html( sm_t( 'best_value' ) ) . '</span>' : ( 4 === sm_pack( $f ) && $sv > 0 ? '<span class="sm-pack__best is-pop">' . esc_html( sm_t( 'popular' ) ) . '</span>' : '' ),
 			$f->get_image( 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) ),
 			esc_html( sm_pack_label( $f ) ),
 			reyon_modern_price( $f->get_price(), true ),

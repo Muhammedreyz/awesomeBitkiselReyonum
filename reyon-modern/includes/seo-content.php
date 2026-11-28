@@ -251,7 +251,7 @@ function reyon_modern_apply_seo_copy( $restore = false, $only = null ) {
 		wp_update_post( array( 'ID' => $id, 'post_content' => reyon_modern_seo_body( $l, $pack ), 'post_excerpt' => $l['short'] ) );
 		$title = $pack > 1 && empty( $l['stick'] ) ? $pack . '\'lü Paket ' . $l['title'] : $l['title'];
 		if ( $pack > 1 && empty( $l['stick'] ) ) {
-			$sfx   = array( 3 => 'lü', 6 => 'lı' );
+			$sfx   = array( 2 => 'li', 3 => 'lü', 4 => 'lü', 6 => 'lı' );
 			$title = $pack . '\'' . ( isset( $sfx[ $pack ] ) ? $sfx[ $pack ] : 'lu' ) . ' Paket ' . preg_replace( '/\s*\|.*$/', '', $l['title'] ) . ' | Bitkisel Reyonum';
 		}
 		$desc = $pack > 1 && empty( $l['stick'] ) ? $pack . ' kavanoz bir arada, adet başı daha uygun. ' . $l['desc'] : $l['desc'];

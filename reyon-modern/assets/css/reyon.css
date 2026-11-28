@@ -1119,3 +1119,6 @@ html.sm-swapping body::before { content: ""; position: fixed; z-index: 9999; top
 .sm-gal__main img, .sm-gal__s img { mix-blend-mode: normal; }
 /* Pack tag is a pill; reset any older stamp rules (e.g. a stale critical CSS copy). */
 .sm-tag--pack { transform: none; border: 0; width: auto; height: auto; display: inline-block; text-transform: none; letter-spacing: 0; place-content: normal; }
+/* 4-pack: the core offer */
+.sm-pack__best.is-pop { background: var(--lime); color: var(--ink); }
+.sm-pack.is-pop:not([aria-checked="true"]) { border-color: #cfe38a; }

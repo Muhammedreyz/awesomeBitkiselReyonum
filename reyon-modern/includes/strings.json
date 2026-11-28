@@ -392,7 +392,10 @@
 			"why_p": "Bitkisel karışımlı macunların en sevilenleri tek yerde. Paketi seçin, kapıda ödeyin; siparişiniz özenle paketlenip yola çıksın.",
 			"rv_h": "Müşterilerimiz ne diyor?",
 			"verified": "Doğrulanmış alıcı",
-			"blog_h": "Bilgi köşesi"
+			"blog_h": "Bilgi köşesi",
+			"popular": "En çok tercih edilen",
+			"sfx2": "li",
+			"sfx4": "lü"
 		},
 		"en": {
 			"promo1": "Pay <b class=\"hide-s\">cash or card</b> on delivery",
@@ -720,7 +723,10 @@
 			"why_p": "The most loved herbal pastes in one place. Pick a pack, pay on delivery, and we pack your order with care.",
 			"rv_h": "What our customers say",
 			"verified": "Verified buyer",
-			"blog_h": "Guides"
+			"blog_h": "Guides",
+			"popular": "Most popular",
+			"sfx2": "",
+			"sfx4": ""
 		},
 		"de": {
 			"promo1": "Zahlung <b class=\"hide-s\">bar oder mit Karte</b> bei Lieferung",
@@ -1048,7 +1054,10 @@
 			"why_p": "Die beliebtesten Kräuterpasten an einem Ort. Paket wählen, bei Lieferung zahlen – sorgfältig verpackt.",
 			"rv_h": "Das sagen unsere Kunden",
 			"verified": "Verifizierter Käufer",
-			"blog_h": "Ratgeber"
+			"blog_h": "Ratgeber",
+			"popular": "Am beliebtesten",
+			"sfx2": "",
+			"sfx4": ""
 		},
 		"ru": {
 			"promo1": "Оплата <b class=\"hide-s\">наличными или картой</b> при получении",
@@ -1376,7 +1385,10 @@
 			"why_p": "Самые популярные травяные пасты в одном месте. Выберите набор, оплатите при получении — мы аккуратно упакуем заказ.",
 			"rv_h": "Отзывы покупателей",
 			"verified": "Проверенный покупатель",
-			"blog_h": "Полезное"
+			"blog_h": "Полезное",
+			"popular": "Чаще всего выбирают",
+			"sfx2": "",
+			"sfx4": ""
 		},
 		"kk": {
 			"promo1": "Жеткізгенде <b class=\"hide-s\">қолма-қол немесе картамен</b> төлеу",
@@ -1704,7 +1716,10 @@
 			"why_p": "Ең танымал шөп пасталары бір жерде. Жиынтықты таңдаңыз, жеткізгенде төлеңіз.",
 			"rv_h": "Сатып алушылар пікірі",
 			"verified": "Расталған сатып алушы",
-			"blog_h": "Пайдалы ақпарат"
+			"blog_h": "Пайдалы ақпарат",
+			"popular": "Ең көп таңдалатын",
+			"sfx2": "",
+			"sfx4": ""
 		},
 		"ar": {
 			"promo1": "الدفع <b class=\"hide-s\">نقدًا أو بالبطاقة</b> عند الاستلام",
@@ -2032,7 +2047,10 @@
 			"why_p": "أكثر المعاجين العشبية طلبًا في مكان واحد. اختر العبوة وادفع عند الاستلام، ونغلّف طلبك بعناية.",
 			"rv_h": "آراء عملائنا",
 			"verified": "مشترٍ موثّق",
-			"blog_h": "مقالات"
+			"blog_h": "مقالات",
+			"popular": "الأكثر طلبًا",
+			"sfx2": "",
+			"sfx4": ""
 		}
 	}
 }
