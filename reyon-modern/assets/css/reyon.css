@@ -1048,3 +1048,27 @@ body.reyon-modern {
 }
 
 .rm-shelf > .sm-sec__h.rm-h, .rm-reviews > .sm-sec__h, .rm-blog > .sm-sec__h { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* ---------- Product page in the aktar language ---------- */
+.sm-pdp__top { background: var(--card); border-color: var(--line); border-radius: 18px; position: relative; }
+.sm-gal__main { background: radial-gradient(closest-side, #f1e6cf 0%, #f1e6cf 70%, #fbf6ea 71%) center / 92% 92% no-repeat, #fbf6ea; border: 1px dashed var(--line); }
+.sm-gal__main img { mix-blend-mode: multiply; }
+.sm-pdp__brand { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 800; color: var(--terra) !important; }
+body.reyon-modern .sm-pdp__title { font-family: var(--serif); font-weight: 600; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.12; color: var(--brown); }
+.sm-pdp .sm-price strong, .sm-pdp__price strong { font-family: var(--serif); font-weight: 600; }
+/* Pack picker as a price-tag list instead of tiles */
+.sm-packs h2 { font-family: var(--font) !important; font-size: 12px !important; font-weight: 800 !important; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-2); }
+.sm-packs__list { grid-template-columns: 1fr; gap: 8px; }
+.sm-pack { grid-template-columns: 56px minmax(0, 1fr) auto; grid-template-areas: "img nm pr" "img sub pr"; justify-items: start; align-items: center; text-align: start; column-gap: 14px; row-gap: 0; padding: 10px 16px 10px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; }
+.sm-pack img { grid-area: img; width: 56px; height: 56px; margin: 0; border-radius: 8px; background: #f5ecd8; mix-blend-mode: multiply; }
+.sm-pack__nm { grid-area: nm; font-size: 15px; font-weight: 700; }
+.sm-pack__sub { grid-area: sub; font-size: 12.5px; }
+.sm-pack__pr { grid-area: pr; min-width: 104px; justify-content: flex-end; font-family: var(--serif); font-size: 20px; font-weight: 600; padding-inline-start: 18px; border-inline-start: 2px dashed var(--line); align-self: stretch; display: flex; align-items: center; }
+.sm-pack[aria-checked="true"] { border-color: var(--gold); background: var(--gold-tint); box-shadow: none; }
+.sm-pack[aria-checked="true"]::before { content: ""; position: absolute; inset-inline-start: -8px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px no-repeat; }
+.sm-pack__best { top: 50%; left: auto; inset-inline-end: 120px; transform: translateY(-50%) rotate(-4deg); background: var(--terra); border-radius: 4px; font-size: 10.5px; text-transform: uppercase; letter-spacing: .05em; }
+.sm-buy .sm-btn { border-radius: 999px; }
+@media (max-width: 849px) {
+	.sm-pack__best { position: static; transform: none; grid-column: 2; justify-self: start; order: 3; margin-top: 4px; }
+	.sm-pack { grid-template-areas: "img nm pr" "img sub pr"; }
+}
