@@ -557,5 +557,8 @@ function reyon_modern_apply_blog( $restore = false ) {
 		update_post_meta( $id, 'rank_math_focus_keyword', $p['kw'] );
 		$log[] = sprintf( '#%d %s', $id, $p['title'] );
 	}
+	if ( ! $restore && function_exists( 'reyon_modern_apply_blog_more' ) ) {
+		$log = array_merge( $log, reyon_modern_apply_blog_more() );
+	}
 	return $log;
 }
