@@ -82,7 +82,7 @@
   },
   {
    "sidra_id": 7041,
-   "br_id": null,
+   "br_id": 2057,
    "name": "Sidra Maximum Power Macun Stick 12 g (1 Adet)",
    "slug": "sidra-maximum-power-macun-stick-12-g-1-adet",
    "family": "maxstick",
@@ -250,7 +250,7 @@
   },
   {
    "sidra_id": 2271,
-   "br_id": null,
+   "br_id": 2088,
    "name": "Mysem Life Plus+ Bitkisel Karışımlı Macun 240 g",
    "slug": "mysem-life-plus-240g",
    "family": "mysemplus",
@@ -269,7 +269,7 @@
   },
   {
    "sidra_id": 7811,
-   "br_id": null,
+   "br_id": 2090,
    "name": "Mysem Life Plus+ Macun Stick 12 g (1 Adet)",
    "slug": "mysem-life-plus-macun-stick-12-g-1-adet",
    "family": "mysemplusstick",
@@ -287,7 +287,7 @@
   },
   {
    "sidra_id": 2287,
-   "br_id": null,
+   "br_id": 2131,
    "name": "Mysem Life Plus+ Tek Kullanımlık Sachet Stick Macun 12gx10",
    "slug": "mysem-life-plus-macun-stick-12-g-x-10",
    "family": "mysemplusstick",
@@ -369,7 +369,7 @@
   },
   {
    "sidra_id": 7810,
-   "br_id": null,
+   "br_id": 2106,
    "name": "Sidra Maximum Power Plus Macun Stick 12 g (1 Adet)",
    "slug": "sidra-maximum-power-plus-macun-stick-12-g-1-adet",
    "family": "plusstick",
@@ -387,7 +387,7 @@
   },
   {
    "sidra_id": 7768,
-   "br_id": null,
+   "br_id": 2110,
    "name": "Sidra Maximum Power Plus Macun Stick 12 g x 10 Tek Kullanımlık",
    "slug": "sidra-maximum-power-plus-macun-stick-12-g-x-10",
    "family": "plusstick",
@@ -407,7 +407,7 @@
   },
   {
    "sidra_id": 1513,
-   "br_id": null,
+   "br_id": 2114,
    "name": "Sidra Bitkisel Karışımlı Macun (Red) 240 g",
    "slug": "sidra-bitkisel-karisimli-macun-red-240-g",
    "family": "red",
@@ -446,7 +446,7 @@
   },
   {
    "sidra_id": 7042,
-   "br_id": null,
+   "br_id": 2120,
    "name": "Sidra Bitkisel Karışımlı Macun Stick 12 g (1 Adet)",
    "slug": "sidra-bitkisel-karisimli-macun-stick-12-g-1-adet",
    "family": "redstick",

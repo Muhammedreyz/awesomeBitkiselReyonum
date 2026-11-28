@@ -1072,3 +1072,10 @@ body.reyon-modern .sm-pdp__title { font-family: var(--serif); font-weight: 600; 
 	.sm-pack__best { position: static; transform: none; grid-column: 2; justify-self: start; order: 3; margin-top: 4px; }
 	.sm-pack { grid-template-areas: "img nm pr" "img sub pr"; }
 }
+@media (max-width: 849px) {
+	.rm-jar--1 .rm-jar__n, .rm-jar--2 .rm-jar__n, .rm-jar--1 .rm-stamp, .rm-jar--2 .rm-stamp { display: none; }
+	.rm-jar--0 { width: 56%; left: 22%; }
+	.rm-jar--1 { top: 30%; width: 42%; }
+	.rm-jar--2 { top: 32%; width: 42%; }
+	.rm-show__trust { gap: 6px 14px; font-size: 12.5px; }
+}
