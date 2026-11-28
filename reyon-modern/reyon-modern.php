@@ -3,7 +3,7 @@
  * Plugin Name:       Reyon Modern
  * Plugin URI:        https://bitkiselreyonum.com
  * Description:       Bitkisel Reyonum mağaza deneyimi: header ve alt menü, ürün kartları, sayfa yenilemeden paket seçen ürün sayfası, kenar sepet, upsell/downsell, kuponlar, kapıda ödeme ve ödül kuponu. Bitkisel Reyonum teması ve WooCommerce ile çalışır.
- * Version:           1.2.0
+ * Version:           1.3.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Bitkisel Reyonum
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REYON_MODERN_VERSION', '1.2.0' );
+define( 'REYON_MODERN_VERSION', '1.3.0' );
 define( 'REYON_MODERN_FILE', __FILE__ );
 define( 'REYON_MODERN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REYON_MODERN_URL', plugin_dir_url( __FILE__ ) );

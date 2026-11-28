@@ -329,3 +329,10 @@ function reyon_modern_pll_gateway_title( $title, $id = '' ) {
 	);
 	return 'tr' !== $lang && isset( $map[ $id ][ $lang ] ) ? $map[ $id ][ $lang ] : $title;
 }
+
+/* WooCommerce keeps cart fragments in the browser; keep one copy per language. */
+add_filter( 'woocommerce_cart_fragment_name', 'reyon_modern_pll_fragment_key' );
+add_filter( 'woocommerce_cart_hash_key', 'reyon_modern_pll_fragment_key' );
+function reyon_modern_pll_fragment_key( $key ) {
+	return function_exists( 'pll_current_language' ) && pll_current_language() ? $key . '_' . pll_current_language() : $key;
+}

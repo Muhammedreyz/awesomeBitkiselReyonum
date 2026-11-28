@@ -54,15 +54,16 @@
 		return $.post(C.ajax, $.extend({ action: action, sm_ctx: ctx }, data));
 	}
 	/* Server refused (e.g. a single stick with nothing else in the cart): say why. */
-	var $toast = $(".sm-sheet"), toastTimer;
+	var toastTimer;
 	function toast(msg, isErr) {
+		var $toast = $(".sm-sheet");
 		if (!$toast.length) { window.alert(msg); return; }
 		$toast.html('<div class="sm-sheet__msg"></div><button type="button" class="sm-sheet__x" data-close aria-label="OK">×</button>')
 			.toggleClass("is-err", !!isErr).find(".sm-sheet__msg").text(msg).end().addClass("is-on");
 		clearTimeout(toastTimer);
 		toastTimer = setTimeout(function () { $toast.removeClass("is-on"); }, 5000);
 	}
-	$toast.on("click", "[data-close]", function () { $toast.removeClass("is-on"); });
+	$(document).on("click", ".sm-sheet [data-close]", function () { $(".sm-sheet").removeClass("is-on"); });
 	function failed(res) {
 		if (res && res.success === false) {
 			toast((res.data && res.data.message) || t("addon_err"), true);
@@ -207,9 +208,13 @@
 	});
 
 	/* ---------- product page ---------- */
-	var PDP = null;
-	try { PDP = JSON.parse(($("#sm-pdp-data").text() || "null")); } catch (e) { PDP = null; }
-	var $pdp = $(".sm-pdp"), pdpQty = 1;
+	var PDP = null, $pdp = $(), pdpQty = 1;
+	function initPdp() {
+		try { PDP = JSON.parse(($("#sm-pdp-data").text() || "null")); } catch (e) { PDP = null; }
+		$pdp = $(".sm-pdp");
+		pdpQty = 1;
+	}
+	initPdp();
 	function currentPid() { return $pdp.attr("data-pid"); }
 	function switchPack(id) {
 		var d = PDP && PDP[id];
@@ -288,9 +293,10 @@
 	});
 
 	/* ---------- search suggestions (Store API) ---------- */
-	var $q = $("#sm-q"), $sug = $(".sm-suggest"), sugTimer, sugReq;
+	var sugTimer, sugReq;
 	function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-	$q.on("input", function () {
+	$(document).on("input", "#sm-q", function () {
+		var $q = $(this), $sug = $q.closest(".sm-search").find(".sm-suggest");
 		var v = $.trim($q.val());
 		clearTimeout(sugTimer);
 		if (v.length < 2) { $sug.prop("hidden", true); return; }
@@ -306,12 +312,17 @@
 			});
 		}, 180);
 	});
-	$(document).on("click", function (e) { if (!$(e.target).closest(".sm-search").length) { $sug.prop("hidden", true); } });
+	$(document).on("click", function (e) { if (!$(e.target).closest(".sm-search").length) { $(".sm-suggest").prop("hidden", true); } });
 
 	/* ---------- language / currency popover ---------- */
-	var $pop = $("#sm-loc-pop"), $locBtn = $(".sm-loc__btn");
-	$locBtn.on("click", function (e) { e.stopPropagation(); var open = $pop.prop("hidden"); $pop.prop("hidden", !open); $locBtn.attr("aria-expanded", open); });
-	$(document).on("click", function (e) { if (!$(e.target).closest(".sm-loc").length) { $pop.prop("hidden", true); $locBtn.attr("aria-expanded", "false"); } });
+	$(document).on("click", ".sm-loc__btn", function (e) {
+		e.stopPropagation();
+		var $pop = $("#sm-loc-pop"), open = $pop.prop("hidden");
+		$pop.prop("hidden", !open);
+		$(this).attr("aria-expanded", open);
+		if (open) { prefetchLangs(); }
+	});
+	$(document).on("click", function (e) { if (!$(e.target).closest(".sm-loc").length) { $("#sm-loc-pop").prop("hidden", true); $(".sm-loc__btn").attr("aria-expanded", "false"); } });
 
 	/* ---------- reference currency (never on cart/checkout: payment is in TL) ---------- */
 	var FX = C.fx;
@@ -357,7 +368,7 @@
 	$body.on("updated_checkout updated_cart_totals", convertPrices);
 
 	/* ---------- banners ---------- */
-	$(".sm-slides").each(function () {
+	function initSlides() { $(".sm-slides").each(function () {
 		var $s = $(this), $slides = $s.find(".sm-slide"), $dots = $s.find(".sm-dots button"), i = 0, timer;
 		if ($slides.length < 2) { return; }
 		var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -370,9 +381,86 @@
 		$s.on("touchstart", function (e) { x0 = e.originalEvent.touches[0].clientX; });
 		$s.on("touchend", function (e) { if (x0 === null) { return; } var dx = e.originalEvent.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); } x0 = null; });
 		restart();
+	}); }
+
+	/* ---------- language switch without a page load ----------
+	 * Catalogue pages (home, shop, categories, products) swap header, content
+	 * and footer in place with the other language's page, fetched in the
+	 * background (prefetched when the language menu opens). The address bar
+	 * gets the language URL, so every language keeps its own indexable page.
+	 * Cart, checkout and account pages use a normal page load. */
+	var pageCache = {};
+	function isShopFlow(path) { return /\/(sepet|odeme|hesabim|siparis-takibi|cart|checkout|myaccount)(-[a-z]{2})?\/?/.test(path); }
+	function canSoft(url) {
+		if (!window.fetch || !window.DOMParser || !window.history || !history.pushState) { return false; }
+		try { var u = new URL(url, location.href); return u.origin === location.origin && !C.isCart && !C.isCheckout && !$body.hasClass("woocommerce-account") && !isShopFlow(u.pathname) && !isShopFlow(location.pathname); } catch (e) { return false; }
+	}
+	function fetchPage(url) {
+		if (!pageCache[url]) {
+			pageCache[url] = fetch(url, { credentials: "same-origin" }).then(function (r) { if (!r.ok) { throw new Error(r.status); } return r.text(); });
+			pageCache[url].catch(function () { delete pageCache[url]; });
+		}
+		return pageCache[url];
+	}
+	function prefetchLangs() {
+		$(".sm-loc__opt[hreflang], .sd-footer__langs a").each(function () {
+			if (this.getAttribute("aria-current") !== "true" && canSoft(this.href)) { fetchPage(this.href).catch(function () {}); }
+		});
+	}
+	function swapHead(doc) {
+		["meta[name=\"description\"]", "link[rel=\"canonical\"]", "meta[property=\"og:locale\"]", "meta[property=\"og:title\"]", "meta[property=\"og:url\"]"].forEach(function (sel) {
+			var a = document.head.querySelector(sel), b = doc.head.querySelector(sel);
+			if (a && b) { a.replaceWith(b.cloneNode(true)); }
+		});
+		$(document.head).find("link[rel=\"alternate\"][hreflang]").remove();
+		doc.head.querySelectorAll("link[rel=\"alternate\"][hreflang]").forEach(function (l) { document.head.appendChild(l.cloneNode(true)); });
+		doc.head.querySelectorAll("link[rel=\"stylesheet\"][id]").forEach(function (l) { if (!document.getElementById(l.id)) { document.head.appendChild(l.cloneNode(true)); } });
+	}
+	function swapTo(url, push) {
+		$("html").addClass("sm-swapping");
+		return fetchPage(url).then(function (html) {
+			var doc = new DOMParser().parseFromString(html, "text/html");
+			if (!doc.getElementById("sd-main") || !doc.querySelector(".sm-shell")) { location.href = url; return; }
+			var apply = function () {
+				var de = document.documentElement, nd = doc.documentElement;
+				de.lang = nd.lang;
+				if (nd.getAttribute("dir")) { de.setAttribute("dir", nd.getAttribute("dir")); } else { de.removeAttribute("dir"); }
+				document.title = doc.title;
+				swapHead(doc);
+				document.body.className = doc.body.className;
+				[".sm-shell", "#sd-main", ".sd-footer", ".sm-tabbar", "#sm-cart-data", ".sm-drawer", ".sm-sheet", ".sm-stickybuy"].forEach(function (sel) {
+					var a = document.querySelector(sel), b = doc.querySelector(sel);
+					if (a && b) { a.replaceWith(document.importNode(b, true)); } else if (a && !b) { a.remove(); } else if (!a && b) { document.body.appendChild(document.importNode(b, true)); }
+				});
+				// Page settings (this script's strings and URLs, WooCommerce's AJAX URLs) for the new language.
+				doc.querySelectorAll("script[id$=\"-js-extra\"]").forEach(function (sc) { try { (0, eval)(sc.textContent); } catch (e) {} });
+				C = window.ReyonModern || C; T = C.i18n || {}; FX = C.fx; ctx = C.isCart ? "page" : (C.isCheckout ? "checkout" : "");
+				if (push) { history.pushState({ rmSoft: 1 }, "", url); }
+				initPage();
+			};
+			if (document.startViewTransition) { document.startViewTransition(apply); } else { apply(); }
+		}).catch(function () { location.href = url; }).then(function () { $("html").removeClass("sm-swapping"); });
+	}
+	$(document).on("click", ".sm-loc__opt[hreflang], .sd-footer__langs a", function (e) {
+		if (e.metaKey || e.ctrlKey || e.shiftKey || this.getAttribute("aria-current") === "true" || !canSoft(this.href)) { return; }
+		e.preventDefault();
+		$("#sm-loc-pop").prop("hidden", true);
+		swapTo(this.href, true);
+	});
+	$(document).on("pointerenter focus", ".sd-footer__langs a", function () { if (canSoft(this.href)) { fetchPage(this.href).catch(function () {}); } });
+	if (window.history && history.replaceState && !(history.state && history.state.rmSoft)) {
+		try { history.replaceState($.extend({}, history.state || {}, { rmSoft: 1 }), ""); } catch (e) {}
+	}
+	window.addEventListener("popstate", function (e) {
+		if (e.state && e.state.rmSoft && canSoft(location.href)) { swapTo(location.href, false); }
 	});
 
-	buildCurrencyButtons();
-	paintSteppers();
-	convertPrices();
+	function initPage() {
+		initPdp();
+		initSlides();
+		buildCurrencyButtons();
+		paintSteppers();
+		convertPrices();
+	}
+	initPage();
 })(jQuery);

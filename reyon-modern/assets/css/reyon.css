@@ -1107,3 +1107,8 @@ body.reyon-modern .sm-pdp__title { font-size: clamp(24px, 2.4vw, 34px); line-hei
 @media (min-width: 850px) { .rb-hero__h { max-width: 62%; } }
 @media (max-width: 849px) { .rb-hero__p { max-width: 21ch; } .rb-hero__img { width: 50%; bottom: 104px; } }
 .sm-pack[aria-checked="true"] { background: #f7fde4; }
+
+/* Language switch in place: thin progress bar and a soft cross-fade */
+html.sm-swapping body::before { content: ""; position: fixed; z-index: 9999; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, transparent, var(--lime), var(--gold), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: sm-swapbar 1s linear infinite; }
+@keyframes sm-swapbar { from { background-position: -50% 0; } to { background-position: 150% 0; } }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
