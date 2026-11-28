@@ -5,7 +5,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'REYON_THEME_VERSION', '1.0.0' );
+define( 'REYON_THEME_VERSION', '1.1.0' );
 
 add_action( 'after_setup_theme', 'reyon_theme_setup' );
 function reyon_theme_setup() {
@@ -20,7 +20,7 @@ function reyon_theme_setup() {
 
 add_action( 'wp_enqueue_scripts', 'reyon_theme_assets', 5 );
 function reyon_theme_assets() {
-	wp_enqueue_style( 'reyon-fonts', 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap', array(), null );
+	wp_enqueue_style( 'reyon-fonts', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap', array(), null );
 	wp_enqueue_style( 'reyon-theme', get_stylesheet_uri(), array(), REYON_THEME_VERSION . '.' . filemtime( get_stylesheet_directory() . '/style.css' ) );
 }
 

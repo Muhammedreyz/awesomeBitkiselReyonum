@@ -13,8 +13,8 @@ function reyon_modern_sc_home() {
 	}
 	ob_start();
 	echo '<div class="sm-home sm-wrap">';
-	reyon_modern_home_showcase();
-	reyon_modern_home_drawers();
+	reyon_modern_home_bento();
+	reyon_modern_home_pills();
 	reyon_modern_home_section( sm_t( 'best' ), wc_get_page_permalink( 'shop' ), reyon_modern_best_sellers( 8 ), 'sm-rail', 'sm-best' );
 	reyon_modern_home_why();
 	reyon_modern_home_section( sm_t( 'packs_title' ), function_exists( 'reyon_modern_cat_url' ) ? reyon_modern_cat_url( 'paket' ) : wc_get_page_permalink( 'shop' ), reyon_modern_value_packs( 5 ), 'sm-grid', 'sm-packs-sec' );
@@ -241,19 +241,19 @@ function reyon_modern_home_why() {
 	$st    = reyon_modern_review_stats();
 	$free  = reyon_modern_free_shipping_min();
 	$items = array(
-		array( 'shield', 'Orijinal ürün', 'Sidra ve Mysem\'in orijinal ürünleri, faturalı' ),
-		array( 'cash', 'Kapıda ödeme', 'Nakit veya kartla, ürünü teslim alırken' ),
-		array( 'truck', $free > 0 ? reyon_modern_price_text( $free ) . ' üzeri kargo bedava' : 'Hızlı kargo', 'Türkiye\'nin her yerine özenle paketlenir' ),
-		array( 'chat', 'Bize danışın', 'Her gün ' . reyon_modern_opt( 'support_hours' ) . ' telefonla' ),
+		array( 'shield', sm_t( 'rb_orig' ), sm_t( 'rb_orig_s' ) ),
+		array( 'cash', sm_t( 'a1' ), sm_t( 'a1s' ) ),
+		array( 'truck', $free > 0 ? sm_t( 'a2', array( 'free' => reyon_modern_price_text( $free ) ) ) : sm_t( 'a3' ), sm_t( 'a3s' ) ),
+		array( 'chat', sm_t( 'a4' ), sm_t( 'f_hours', array( 'h' => reyon_modern_opt( 'support_hours' ) ) ) ),
 	);
 	?>
 	<section class="sm-sec rm-why" aria-labelledby="rm-why-h">
 		<div class="rm-why__intro">
 			<span class="rm-eyebrow">Bitkisel Reyonum</span>
-			<h2 id="rm-why-h">Neden Bitkisel Reyonum?</h2>
-			<p>Bitkisel karışımlı macunların en sevilenlerini tek reyonda topladık. Paketi seçin, kapıda ödeyin; siparişiniz özenle paketlenip yola çıksın.</p>
+			<h2 id="rm-why-h"><?php echo esc_html( sm_t( 'why_h' ) ); ?></h2>
+			<p><?php echo esc_html( sm_t( 'why_p' ) ); ?></p>
 			<?php if ( $st['n'] >= 5 ) : ?>
-				<p class="rm-why__rating"><span class="sm-stars"><i aria-hidden="true"><span style="width:<?php echo esc_attr( $st['avg'] / 5 * 100 ); ?>%"></span></i></span><strong><?php echo esc_html( number_format_i18n( $st['avg'], 1 ) ); ?></strong> / 5 · <?php echo esc_html( number_format_i18n( $st['n'] ) ); ?> müşteri değerlendirmesi</p>
+				<p class="rm-why__rating"><span class="sm-stars"><i aria-hidden="true"><span style="width:<?php echo esc_attr( $st['avg'] / 5 * 100 ); ?>%"></span></i></span><strong><?php echo esc_html( number_format_i18n( $st['avg'], 1 ) ); ?></strong> / 5 · <?php echo esc_html( sm_t( 'reviews_n', array( 'n' => number_format_i18n( $st['n'] ) ) ) ); ?></p>
 			<?php endif; ?>
 		</div>
 		<ul class="rm-why__list">
@@ -287,10 +287,10 @@ function reyon_modern_home_reviews() {
 	if ( count( $list ) < 3 ) {
 		return;
 	}
-	echo '<section class="sm-sec rm-reviews" aria-labelledby="rm-rv-h"><div class="sm-sec__h"><h2 id="rm-rv-h">Müşterilerimiz ne diyor?</h2></div><div class="rm-reviews__rail">';
+	echo '<section class="sm-sec rm-reviews" aria-labelledby="rm-rv-h"><div class="sm-sec__h"><h2 id="rm-rv-h">' . esc_html( sm_t( 'rv_h' ) ) . '</h2></div><div class="rm-reviews__rail">';
 	foreach ( $list as $r ) {
 		$p = wc_get_product( $r['p'] );
-		echo '<figure class="rm-rv"><span class="sm-stars"><i aria-hidden="true"><span style="width:' . esc_attr( $r['r'] * 20 ) . '%"></span></i></span><blockquote>' . esc_html( $r['t'] ) . '</blockquote><figcaption><strong>' . esc_html( $r['n'] ) . '</strong>' . ( $r['v'] ? ' <span class="rm-rv__v">' . reyon_modern_icon( 'check' ) . 'Doğrulanmış alıcı</span>' : '' ) . ( $p ? '<a href="' . esc_url( $p->get_permalink() ) . '">' . esc_html( $p->get_name() ) . '</a>' : '' ) . '</figcaption></figure>'; // phpcs:ignore
+		echo '<figure class="rm-rv"><span class="sm-stars"><i aria-hidden="true"><span style="width:' . esc_attr( $r['r'] * 20 ) . '%"></span></i></span><blockquote>' . esc_html( $r['t'] ) . '</blockquote><figcaption><strong>' . esc_html( $r['n'] ) . '</strong>' . ( $r['v'] ? ' <span class="rm-rv__v">' . reyon_modern_icon( 'check' ) . esc_html( sm_t( 'verified' ) ) . '</span>' : '' ) . ( $p ? '<a href="' . esc_url( $p->get_permalink() ) . '">' . esc_html( $p->get_name() ) . '</a>' : '' ) . '</figcaption></figure>'; // phpcs:ignore
 	}
 	echo '</div></section>';
 }
@@ -301,7 +301,7 @@ function reyon_modern_home_blog() {
 		return;
 	}
 	$blog = get_option( 'page_for_posts' );
-	echo '<section class="sm-sec rm-blog"><div class="sm-sec__h"><h2>Bilgi köşesi</h2>' . ( $blog ? '<a href="' . esc_url( get_permalink( $blog ) ) . '">' . esc_html( sm_t( 'see_all' ) ) . '</a>' : '' ) . '</div><div class="rm-blog__grid">';
+	echo '<section class="sm-sec rm-blog"><div class="sm-sec__h"><h2>' . esc_html( sm_t( 'blog_h' ) ) . '</h2>' . ( $blog ? '<a href="' . esc_url( get_permalink( $blog ) ) . '">' . esc_html( sm_t( 'see_all' ) ) . '</a>' : '' ) . '</div><div class="rm-blog__grid">';
 	foreach ( $posts as $post ) {
 		$img = get_the_post_thumbnail( $post, 'medium_large', array( 'loading' => 'lazy', 'alt' => '' ) );
 		echo '<a class="rm-post" href="' . esc_url( get_permalink( $post ) ) . '">' . ( $img ? '<span class="rm-post__img">' . $img . '</span>' : '' ) . '<span class="rm-post__t">' . esc_html( get_the_title( $post ) ) . '</span><span class="rm-post__x">' . esc_html( wp_trim_words( wp_strip_all_tags( get_the_excerpt( $post ) ), 18 ) ) . '</span></a>'; // phpcs:ignore
@@ -316,87 +316,78 @@ function reyon_modern_flush_review_cache() {
 	delete_transient( 'reyon_modern_home_reviews' );
 }
 
-/* ---------- Showcase hero: editorial headline, product collage, coupon tickets ---------- */
-function reyon_modern_home_showcase() {
+/* ---------- Bento hero: headline tile, rating, coupon, pack saving, COD ---------- */
+function reyon_modern_home_bento() {
 	$plus = reyon_modern_first( 'plus' );
 	$six  = reyon_modern_first( 'max', 6 );
-	$my   = reyon_modern_first( 'mysemplus' );
-	$max  = reyon_modern_first( 'max' );
+	$hero = $plus ? $plus : reyon_modern_first( 'max' );
 	$st   = reyon_modern_review_stats();
 	$free = reyon_modern_free_shipping_min();
-	$pile = array_values( array_filter( array( $max, $plus, $my ) ) );
+	$cps  = function_exists( 'reyon_modern_campaigns' ) ? reyon_modern_campaigns() : array();
+	$cp   = $cps ? $cps[ count( $cps ) - 1 ] : null; // first-order coupon is listed last
+	$shop = wc_get_page_permalink( 'shop' );
+	$pack = function_exists( 'reyon_modern_cat_url' ) ? reyon_modern_cat_url( 'paket' ) : $shop;
 	echo reyon_modern_home_h1(); // phpcs:ignore
 	?>
-	<section class="rm-show">
-		<div class="rm-show__copy">
-			<span class="rm-eyebrow">Bitkisel Reyonum · Online Aktar</span>
-			<p class="rm-show__h">Macun reyonu,<br><em>kapınıza kadar.</em></p>
-			<p class="rm-show__p">Sidra ve Mysem'in bitkisel karışımlı macunları tek rafta. Paketle alın daha az ödeyin, ürünü teslim alırken kapıda nakit ya da kartla ödeyin.</p>
-			<div class="rm-show__cta">
-				<a class="rm-btn rm-btn--solid" href="#sm-best">Çok satanları gör</a>
-				<?php if ( $six ) : ?><a class="rm-btn rm-btn--ghost" href="<?php echo esc_url( function_exists( 'reyon_modern_cat_url' ) ? reyon_modern_cat_url( 'paket' ) : $six->get_permalink() ); ?>">Paket fırsatları</a><?php endif; ?>
-			</div>
-			<ul class="rm-show__trust">
-				<?php if ( $st['n'] >= 5 ) : ?><li><b>★ <?php echo esc_html( number_format_i18n( $st['avg'], 1 ) ); ?></b> <?php echo esc_html( number_format_i18n( $st['n'] ) ); ?> değerlendirme</li><?php endif; ?>
-				<li><?php echo reyon_modern_icon( 'cash' ); // phpcs:ignore ?>Kapıda ödeme</li>
-				<?php if ( $free > 0 ) : ?><li><?php echo reyon_modern_icon( 'truck' ); // phpcs:ignore ?><?php echo esc_html( reyon_modern_price_text( $free ) ); ?> üzeri kargo bedava</li><?php endif; ?>
-			</ul>
+	<section class="rb-bento">
+		<a class="rb-tile rb-tile--hero" href="<?php echo esc_url( $hero ? $hero->get_permalink() : $shop ); ?>">
+			<span class="rb-pill rb-pill--glass"><?php echo esc_html( sm_t( 'rb_new' ) ); ?></span>
+			<span class="rb-hero__h"><?php echo wp_kses_post( sm_t( 'rb_h' ) ); ?></span>
+			<span class="rb-hero__p"><?php echo esc_html( sm_t( 'rb_p' ) ); ?></span>
+			<span class="rb-hero__cta"><span class="rb-btn rb-btn--lime"><?php echo esc_html( sm_t( 'rb_cta' ) ); ?> <?php echo reyon_modern_icon( 'arrow' ); // phpcs:ignore ?></span><?php if ( $hero ) : ?><span class="rb-hero__price"><?php echo wp_kses_post( wc_price( $hero->get_price(), array( 'decimals' => 0 ) ) ); ?><?php if ( sm_discount_pct( $hero ) ) : ?><s><?php echo wp_kses_post( wc_price( $hero->get_regular_price(), array( 'decimals' => 0 ) ) ); ?></s><?php endif; ?></span><?php endif; ?></span>
+			<?php if ( $hero ) : ?><span class="rb-hero__img"><?php echo $hero->get_image( 'woocommerce_single', array( 'alt' => $hero->get_name(), 'fetchpriority' => 'high', 'loading' => 'eager' ) ); // phpcs:ignore ?></span><?php endif; ?>
+		</a>
+		<div class="rb-tile rb-tile--rating">
+			<?php if ( $st['n'] >= 5 ) : ?>
+				<strong class="rb-big"><?php echo esc_html( number_format_i18n( $st['avg'], 1 ) ); ?><small>/5</small></strong>
+				<span class="sm-stars"><i aria-hidden="true"><span style="width:<?php echo esc_attr( $st['avg'] / 5 * 100 ); ?>%"></span></i></span>
+				<span><?php echo esc_html( sm_t( 'reviews_n', array( 'n' => number_format_i18n( $st['n'] ) ) ) ); ?></span>
+			<?php else : ?>
+				<?php echo reyon_modern_icon( 'shield' ); // phpcs:ignore ?><strong><?php echo esc_html( sm_t( 'rb_orig' ) ); ?></strong>
+			<?php endif; ?>
 		</div>
-		<div class="rm-show__art">
-			<?php foreach ( array( 1, 2, 0 ) as $i ) : // the main jar last, so it sits on top without its own stacking context
-				if ( empty( $pile[ $i ] ) ) {
-					continue;
-				}
-				$p = $pile[ $i ];
-				?>
-				<a class="rm-jar rm-jar--<?php echo (int) $i; ?>" href="<?php echo esc_url( $p->get_permalink() ); ?>">
-					<?php echo $p->get_image( 'woocommerce_single', array( 'alt' => $p->get_name(), 'loading' => 0 === $i ? 'eager' : 'lazy', 'fetchpriority' => 0 === $i ? 'high' : 'auto' ) ); // phpcs:ignore ?>
-					<span class="rm-stamp"><?php $off = sm_discount_pct( $p ); echo $off ? '<b>' . esc_html( reyon_modern_off_label( $off ) ) . '</b>indirim' : '<b>' . esc_html( reyon_modern_price_text( $p->get_price() ) ) . '</b>'; // phpcs:ignore ?></span>
-					<span class="rm-jar__n"><?php echo esc_html( preg_replace( '/\s*Bitkisel Karışımlı Macun\s*/u', ' ', $p->get_name() ) ); ?></span>
-				</a>
-			<?php endforeach; ?>
+		<?php if ( $cp ) : ?>
+		<a class="rb-tile rb-tile--coupon" href="<?php echo esc_url( $shop ); ?>">
+			<span class="rb-small"><?php echo esc_html( reyon_modern_campaign_label( $cp ) ); ?></span>
+			<strong class="rb-big"><?php echo wp_kses_post( reyon_modern_price( $cp['amount'], true ) ); ?></strong>
+			<span class="rb-code"><?php echo esc_html( $cp['code'] ); ?></span>
+			<?php if ( $cp['min'] > 0 ) : ?><span class="rb-small"><?php echo esc_html( sm_t( 'cp_min', array( 'min' => reyon_modern_price_text( $cp['min'] ) ) ) ); ?></span><?php endif; ?>
+		</a>
+		<?php endif; ?>
+		<?php if ( $six && sm_pack_saving( $six ) > 0 ) : ?>
+		<a class="rb-tile rb-tile--pack" href="<?php echo esc_url( $pack ); ?>">
+			<span class="rb-small"><?php echo esc_html( sm_t( 'packs_title' ) ); ?></span>
+			<strong><?php echo esc_html( sm_t( 'side1h', array( 'p' => reyon_modern_price_text( sm_unit_price( $six ) ) ) ) ); ?></strong>
+			<span class="rb-save"><?php echo esc_html( sm_t( 'saving', array( 'p' => reyon_modern_price_text( sm_pack_saving( $six ) ) ) ) ); ?></span>
+			<span class="rb-pack__img"><?php echo $six->get_image( 'woocommerce_thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) ); // phpcs:ignore ?></span>
+		</a>
+		<?php endif; ?>
+		<div class="rb-tile rb-tile--cod">
+			<?php echo reyon_modern_icon( 'cash' ); // phpcs:ignore ?>
+			<strong><?php echo esc_html( sm_t( 'a1' ) ); ?></strong>
+			<span><?php echo esc_html( $free > 0 ? sm_t( 'a2', array( 'free' => reyon_modern_price_text( $free ) ) ) : sm_t( 'a1s' ) ); ?></span>
 		</div>
 	</section>
 	<?php
-	$cps = function_exists( 'reyon_modern_campaigns' ) ? array_slice( reyon_modern_campaigns(), 0, 3 ) : array();
-	if ( $cps ) {
-		echo '<div class="rm-tickets">';
-		foreach ( $cps as $c ) {
-			printf(
-				'<div class="rm-ticket"><span class="rm-ticket__amt">%1$s</span><span class="rm-ticket__t"><strong>%2$s</strong><small>%3$s</small></span><code>%4$s</code></div>',
-				reyon_modern_price( $c['amount'], true ), // phpcs:ignore
-				esc_html( reyon_modern_campaign_label( $c ) ),
-				esc_html( $c['min'] > 0 ? sm_t( 'cp_min', array( 'min' => reyon_modern_price_text( $c['min'] ) ) ) : '' ),
-				esc_html( $c['code'] )
-			);
-		}
-		echo '</div>';
-	}
 }
 
-/* ---------- "Reyon drawers": category shortcuts as apothecary drawers ---------- */
-function reyon_modern_home_drawers() {
+/* ---------- Category pills with thumbnails ---------- */
+function reyon_modern_home_pills() {
 	$cat = function ( $k ) { return function_exists( 'reyon_modern_cat_url' ) ? reyon_modern_cat_url( $k ) : wc_get_page_permalink( 'shop' ); };
 	$img = function ( $fam, $pack = 1 ) {
 		$p = reyon_modern_first( $fam, $pack );
-		return $p ? get_the_post_thumbnail_url( $p->get_id(), 'woocommerce_thumbnail' ) : '';
+		return $p ? get_the_post_thumbnail_url( $p->get_id(), 'thumbnail' ) : '';
 	};
 	$items = array(
-		array( 'Macunlar', '240 g kavanoz', $cat( 'macun' ), $img( 'plus' ) ),
-		array( 'Paketler', "3'lü ve 6'lı", $cat( 'paket' ), $img( 'max', 6 ) ),
-		array( 'Küçük boy', '43 g denemelik', $cat( 'kucuk' ), $img( 'max43' ) ),
-		array( 'Stick', '12 g tek kullanımlık', $cat( 'stick' ), $img( 'maxstick', 10 ) ),
+		array( sm_t( 'c_all' ), wc_get_page_permalink( 'shop' ), $img( 'mor', 3 ) ),
+		array( sm_t( 'c_paste' ), $cat( 'macun' ), $img( 'plus' ) ),
+		array( sm_t( 'c_pack' ), $cat( 'paket' ), $img( 'max', 6 ) ),
+		array( sm_t( 'trial_title_s' ), $cat( 'kucuk' ), $img( 'max43' ) ),
+		array( sm_t( 'b4k' ), $cat( 'stick' ), $img( 'plusstick', 10 ) ),
 	);
-	echo '<nav class="rm-drawers" aria-label="Reyonlar">';
-	foreach ( $items as $i => $it ) {
-		printf(
-			'<a class="rm-drawer" href="%1$s"><span class="rm-drawer__no">No. %2$02d</span>%3$s<span class="rm-drawer__plate"><strong>%4$s</strong><small>%5$s</small></span></a>',
-			esc_url( $it[2] ),
-			$i + 1,
-			$it[3] ? '<img src="' . esc_url( $it[3] ) . '" alt="" loading="lazy" width="160" height="160">' : '',
-			esc_html( $it[0] ),
-			esc_html( $it[1] )
-		);
+	echo '<nav class="rb-pills" aria-label="' . esc_attr( sm_t( 'categories' ) ) . '">';
+	foreach ( $items as $it ) {
+		printf( '<a href="%s">%s<span>%s</span></a>', esc_url( $it[1] ), $it[2] ? '<img src="' . esc_url( $it[2] ) . '" alt="" width="40" height="40" loading="lazy">' : '', esc_html( $it[0] ) );
 	}
 	echo '</nav>';
 }
