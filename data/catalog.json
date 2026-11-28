@@ -1,0 +1,468 @@
+{
+ "retire": {
+  "1358": 790,
+  "1357": 789
+ },
+ "products": [
+  {
+   "sidra_id": 789,
+   "br_id": 789,
+   "name": "Sidra Maximum Power Bitkisel Karışımlı Macun 240 g",
+   "slug": null,
+   "family": "max",
+   "pack": 1,
+   "addon_only": false,
+   "category": "macun",
+   "regular_price": 599.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/maximum-power.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/110000655737054.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-maximum-power-240g-konsept.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxkasik2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/max.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1553,
+   "br_id": 1554,
+   "name": "Sidra Maximum Power Bitkisel Karışımlı Macun 240 g – 3’lü Paket",
+   "slug": null,
+   "family": "max",
+   "pack": 3,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 1797.0,
+   "sale_price": 1649.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/3lu-max.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/max.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/max2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxkasik2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxkutu.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1560,
+   "br_id": 1560,
+   "name": "Sidra Maximum Power Bitkisel Karışımlı Macun 240 g – 6’lı Paket",
+   "slug": "sidra-maximum-power-bitkisel-karisimli-macun-240-g-6li-paket",
+   "family": "max",
+   "pack": 6,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 3594.0,
+   "sale_price": 3049.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/6li-max.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/max.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/max2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxkasik2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxkutu.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 790,
+   "br_id": 790,
+   "name": "Sidra Maximum Power Bitkisel Karışımlı Macun 43 g",
+   "slug": null,
+   "family": "max43",
+   "pack": 1,
+   "addon_only": false,
+   "category": "kucuk",
+   "regular_price": 239.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-maximum-power-43g.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 7041,
+   "br_id": null,
+   "name": "Sidra Maximum Power Macun Stick 12 g (1 Adet)",
+   "slug": "sidra-maximum-power-macun-stick-12-g-1-adet",
+   "family": "maxstick",
+   "pack": 1,
+   "addon_only": true,
+   "category": "stick",
+   "regular_price": 69.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-maximum-power-tek-stick.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1505,
+   "br_id": 1505,
+   "name": "Sidra Maximum Power Macun Stick 12gx10 Tek Kullanımlık",
+   "slug": null,
+   "family": "maxstick",
+   "pack": 10,
+   "addon_only": false,
+   "category": "stick",
+   "regular_price": 599.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/IMG_9537-1.webp",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidra-max-12gx10-sachet.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidra-max-12gx10-sachet-2.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 784,
+   "br_id": 784,
+   "name": "Sidra Bitkisel Karışımlı Macun (Mor) 240 g",
+   "slug": "sidra-bitkisel-karisimli-macun-mor-240-g",
+   "family": "mor",
+   "pack": 1,
+   "addon_only": false,
+   "category": "macun",
+   "regular_price": 349.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-macun-240g-3.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-macun-240g-konsept-3.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1517,
+   "br_id": 1517,
+   "name": "Sidra Bitkisel Karışımlı Macun (Mor) 240 g – 3’lü Paket",
+   "slug": null,
+   "family": "mor",
+   "pack": 3,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 1047.0,
+   "sale_price": 949.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/3lu-yeni.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrayeni3.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrayeni2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrayeni4.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/yenikasik.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1524,
+   "br_id": 1524,
+   "name": "Sidra Bitkisel Karışımlı Macun (Mor) 240 g – 6’lı Paket",
+   "slug": null,
+   "family": "mor",
+   "pack": 6,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 2094.0,
+   "sale_price": 1799.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidreyeni6.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrayeni3.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrayeni2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrayeni4.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/yenikasik.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 786,
+   "br_id": 1354,
+   "name": "Sidra Bitkisel Karışımlı Macun 43 g",
+   "slug": "sidra-bitkisel-karisimli-macun-43-g",
+   "family": "mor43",
+   "pack": 1,
+   "addon_only": false,
+   "category": "kucuk",
+   "regular_price": 99.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-macun-43g-3.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-macun-43g-konsept-2-3.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/sidra-macun-43g-konsept-4.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 787,
+   "br_id": 1355,
+   "name": "Mysem Life Bitkisel Karışımlı Macun 240 g",
+   "slug": "mysem-life-bitkisel-karisimli-macun-240-g",
+   "family": "mysem",
+   "pack": 1,
+   "addon_only": false,
+   "category": "macun",
+   "regular_price": 349.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-240g.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-240g-konsept.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-konsept.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1547,
+   "br_id": 1547,
+   "name": "Mysem Life Bitkisel Karışımlı Macun 240 g – 3’lü Paket",
+   "slug": null,
+   "family": "mysem",
+   "pack": 3,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 1047.0,
+   "sale_price": 949.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/3lu-mysem.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-240g-konsept.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-konsept.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/mysem2.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/mysemkasik.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/mysemtek1.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 788,
+   "br_id": 788,
+   "name": "Mysem Life Bitkisel Karışımlı Macun 43 g",
+   "slug": "mysem-life-bitkisel-karisimli-macun-43-g",
+   "family": "mysem43",
+   "pack": 1,
+   "addon_only": false,
+   "category": "kucuk",
+   "regular_price": 99.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-43g.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-43g-konsept.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/05/mysem-life-konsept.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 2271,
+   "br_id": null,
+   "name": "Mysem Life Plus+ Bitkisel Karışımlı Macun 240 g",
+   "slug": "mysem-life-plus-240g",
+   "family": "mysemplus",
+   "pack": 1,
+   "addon_only": false,
+   "category": "macun",
+   "regular_price": 999.0,
+   "sale_price": 899.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/IMG_9527-1.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/zxcxcbxb.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 7811,
+   "br_id": null,
+   "name": "Mysem Life Plus+ Macun Stick 12 g (1 Adet)",
+   "slug": "mysem-life-plus-macun-stick-12-g-1-adet",
+   "family": "mysemplusstick",
+   "pack": 1,
+   "addon_only": true,
+   "category": "stick",
+   "regular_price": 99.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/mysem-life-plus-tek-stick.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 2287,
+   "br_id": null,
+   "name": "Mysem Life Plus+ Tek Kullanımlık Sachet Stick Macun 12gx10",
+   "slug": "mysem-life-plus-macun-stick-12-g-x-10",
+   "family": "mysemplusstick",
+   "pack": 10,
+   "addon_only": false,
+   "category": "stick",
+   "regular_price": 899.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/mysem-life-plus-stick-10lu.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/mysem-life-plus-stick-10lu.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/IMG_9548-1.webp",
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/75d14a02027d70bec2a93aab9b5912a4-1-scaled.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/b8cc0fc598d6b08eb8b4a5da1512c116-scaled.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/3a44e29a0c9d551982d6f1b25d5323cc-scaled.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/1c495afa582961595728ddbfbcb00794-scaled.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2023/12/zxcxcbxb.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 960,
+   "br_id": 1174,
+   "name": "Sidra Maximum Power Plus Bitkisel Karışımlı Macun 240 g",
+   "slug": null,
+   "family": "plus",
+   "pack": 1,
+   "addon_only": false,
+   "category": "macun",
+   "regular_price": 999.0,
+   "sale_price": 899.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-maximum-power-plus-240g.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2020/07/maximum-power-plus-min.png"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1532,
+   "br_id": 1532,
+   "name": "Sidra Maximum Power Plus Bitkisel Karışımlı Macun 240 g – 3’lü Paket",
+   "slug": null,
+   "family": "plus",
+   "pack": 3,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 2697.0,
+   "sale_price": 2499.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/3LU.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/1_org_zoom.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/2_org_zoom.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxplus.png",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxplus2.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1538,
+   "br_id": 1538,
+   "name": "Sidra Maximum Power Plus Bitkisel Karışımlı Macun 240 g – 6’lı Paket",
+   "slug": null,
+   "family": "plus",
+   "pack": 6,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 5394.0,
+   "sale_price": 4599.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/plus6-1.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/1_org_zoom.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/2_org_zoom.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxplus.png",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/maxplus2.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 7810,
+   "br_id": null,
+   "name": "Sidra Maximum Power Plus Macun Stick 12 g (1 Adet)",
+   "slug": "sidra-maximum-power-plus-macun-stick-12-g-1-adet",
+   "family": "plusstick",
+   "pack": 1,
+   "addon_only": true,
+   "category": "stick",
+   "regular_price": 99.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-maximum-power-plus-tek-stick.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 7768,
+   "br_id": null,
+   "name": "Sidra Maximum Power Plus Macun Stick 12 g x 10 Tek Kullanımlık",
+   "slug": "sidra-maximum-power-plus-macun-stick-12-g-x-10",
+   "family": "plusstick",
+   "pack": 10,
+   "addon_only": false,
+   "category": "stick",
+   "regular_price": 899.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-maximum-power-plus-stick-10lu.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-maximum-power-plus-stick-12g-x10.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-maximum-power-plus-stick-kutu.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1513,
+   "br_id": null,
+   "name": "Sidra Bitkisel Karışımlı Macun (Red) 240 g",
+   "slug": "sidra-bitkisel-karisimli-macun-red-240-g",
+   "family": "red",
+   "pack": 1,
+   "addon_only": false,
+   "category": "macun",
+   "regular_price": 349.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrakirmiziiki.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrakasik.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrakirmizi3.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1526,
+   "br_id": 1526,
+   "name": "Sidra Bitkisel Karışımlı Macun (Red) 240 g – 3’lü Paket",
+   "slug": null,
+   "family": "red",
+   "pack": 3,
+   "addon_only": false,
+   "category": "paket",
+   "regular_price": 1047.0,
+   "sale_price": 949.0,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/3lu-kirmizi.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrakirmiziiki.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrakirmizi3.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidrakasik.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 7042,
+   "br_id": null,
+   "name": "Sidra Bitkisel Karışımlı Macun Stick 12 g (1 Adet)",
+   "slug": "sidra-bitkisel-karisimli-macun-stick-12-g-1-adet",
+   "family": "redstick",
+   "pack": 1,
+   "addon_only": true,
+   "category": "stick",
+   "regular_price": 39.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-red-tek-stick.jpg"
+   ],
+   "weight": null
+  },
+  {
+   "sidra_id": 1508,
+   "br_id": 1508,
+   "name": "Sidra Bitkisel Karışımlı Macun Stick 12gx10 (Red) Tek Kullanımlık",
+   "slug": null,
+   "family": "redstick",
+   "pack": 10,
+   "addon_only": false,
+   "category": "stick",
+   "regular_price": 349.0,
+   "sale_price": null,
+   "images": [
+    "https://sidrabitkisel.net/wp-content/uploads/2026/11/sidra-red-stick-10lu.jpg",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/IMG_9536-1.webp",
+    "https://sidrabitkisel.net/wp-content/uploads/2022/12/sidra-12gx10-sachet.jpg"
+   ],
+   "weight": null
+  }
+ ]
+}
