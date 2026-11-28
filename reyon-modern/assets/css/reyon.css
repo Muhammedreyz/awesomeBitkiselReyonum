@@ -1112,3 +1112,10 @@ body.reyon-modern .sm-pdp__title { font-size: clamp(24px, 2.4vw, 34px); line-hei
 html.sm-swapping body::before { content: ""; position: fixed; z-index: 9999; top: 0; left: 0; height: 3px; width: 100%; background: linear-gradient(90deg, transparent, var(--lime), var(--gold), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: sm-swapbar 1s linear infinite; }
 @keyframes sm-swapbar { from { background-position: -50% 0; } to { background-position: 150% 0; } }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+
+/* Standardised product photos (1200×1200, studio ground baked in): fill the tile edge to edge. */
+.sm-card__media { background: #eef0e8; }
+.sm-card__media img { padding: 0; mix-blend-mode: normal; object-fit: cover; }
+.sm-gal__main img, .sm-gal__s img { mix-blend-mode: normal; }
+/* Pack tag is a pill; reset any older stamp rules (e.g. a stale critical CSS copy). */
+.sm-tag--pack { transform: none; border: 0; width: auto; height: auto; display: inline-block; text-transform: none; letter-spacing: 0; place-content: normal; }
