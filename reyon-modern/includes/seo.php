@@ -107,9 +107,9 @@ function reyon_modern_seo_desc( $desc ) {
 	}
 	if ( is_front_page() ) {
 		$home = array(
-			'en' => 'Official online shop of Sidra Bitkisel: herbal mixed pastes Maximum Power, Power Plus and Mysem Life. Made in Turkey since 2000.',
-			'ru' => 'Официальный интернет-магазин Sidra Bitkisel: травяные пасты Maximum Power, Power Plus и Mysem Life. Производство в Турции с 2000 года.',
-			'ar' => 'المتجر الرسمي لسدرة للأعشاب: معاجين عشبية مخلوطة Maximum Power وPower Plus وMysem Life. صُنعت في تركيا منذ عام 2000.',
+			'en' => 'Bitkisel Reyonum: Sidra Maximum Power, Power Plus and Mysem Life herbal mixed pastes. Pack prices, cash or card on delivery in Turkey.',
+			'ru' => 'Bitkisel Reyonum: травяные пасты Sidra Maximum Power, Power Plus и Mysem Life. Выгодные наборы, оплата наличными или картой при получении.',
+			'ar' => 'Bitkisel Reyonum: معاجين سدرة ومايسم العشبية Maximum Power وPower Plus وMysem Life. عبوات بأسعار أفضل والدفع عند الاستلام.',
 		);
 		$l = reyon_modern_lang();
 		if ( isset( $home[ $l ] ) ) {
@@ -171,9 +171,9 @@ function reyon_modern_seo_one_h1( $html ) {
 function reyon_modern_home_h1() {
 	$t = array(
 		'tr' => 'Bitkisel Reyonum: Sidra ve Mysem bitkisel karışımlı macunlar',
-		'en' => 'Sidra Herbal: herbal mixed pastes',
-		'ru' => 'Sidra Herbal: травяные пасты',
-		'ar' => 'سدرة للأعشاب: معاجين عشبية',
+		'en' => 'Bitkisel Reyonum: Sidra and Mysem herbal pastes',
+		'ru' => 'Bitkisel Reyonum: травяные пасты Sidra и Mysem',
+		'ar' => 'Bitkisel Reyonum: معاجين سدرة ومايسم العشبية',
 	);
 	$l = reyon_modern_lang();
 	return '<h1 class="sm-vh">' . esc_html( isset( $t[ $l ] ) ? $t[ $l ] : $t['en'] ) . '</h1>';

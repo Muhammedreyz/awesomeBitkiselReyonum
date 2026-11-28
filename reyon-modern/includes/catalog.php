@@ -206,7 +206,7 @@ function reyon_modern_seed_map() {
 		return $map;
 	}
 	$map = array();
-	$ids = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'publish', 'private', 'draft' ), 'posts_per_page' => -1, 'fields' => 'ids', 'meta_key' => '_sm_family', 'meta_compare' => 'EXISTS' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
+	$ids = get_posts( array( 'post_type' => 'product', 'post_status' => array( 'publish', 'private', 'draft' ), 'posts_per_page' => -1, 'fields' => 'ids', 'lang' => '', 'meta_key' => '_sm_family', 'meta_compare' => 'EXISTS' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery
 	foreach ( $ids as $id ) {
 		$fam = (string) get_post_meta( $id, '_sm_family', true );
 		if ( '' !== $fam ) {

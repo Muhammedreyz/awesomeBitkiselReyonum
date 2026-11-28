@@ -3,7 +3,7 @@
  * Plugin Name:       Reyon Modern
  * Plugin URI:        https://bitkiselreyonum.com
  * Description:       Bitkisel Reyonum mağaza deneyimi: header ve alt menü, ürün kartları, sayfa yenilemeden paket seçen ürün sayfası, kenar sepet, upsell/downsell, kuponlar, kapıda ödeme ve ödül kuponu. Bitkisel Reyonum teması ve WooCommerce ile çalışır.
- * Version:           1.1.0
+ * Version:           1.2.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Bitkisel Reyonum
@@ -13,7 +13,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'REYON_MODERN_VERSION', '1.1.0' );
+define( 'REYON_MODERN_VERSION', '1.2.0' );
 define( 'REYON_MODERN_FILE', __FILE__ );
 define( 'REYON_MODERN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REYON_MODERN_URL', plugin_dir_url( __FILE__ ) );
@@ -27,7 +27,7 @@ function reyon_modern_opt( $key = null ) {
 		'enable_i18n'     => 1,
 		'enable_checkout' => 1,
 		'enable_upsell'   => 1,
-		'enable_currency' => 0,
+		'enable_currency' => 1,
 		'phone'           => '+90 531 862 41 41',
 		'phone_local'     => '0531 862 41 41',
 		'whatsapp'        => '',
@@ -72,14 +72,21 @@ function reyon_modern_lang() {
 	if ( null !== $lang ) {
 		return $lang;
 	}
-	$lang = '';
-	if ( function_exists( 'pll_current_language' ) ) {
-		$lang = (string) pll_current_language( 'slug' );
-	}
-	if ( '' === $lang ) {
-		$lang = substr( determine_locale(), 0, 2 );
-	}
 	$known = array( 'tr', 'en', 'de', 'ru', 'kk', 'ar' );
+	if ( function_exists( 'pll_current_language' ) ) {
+		$cur = (string) pll_current_language( 'slug' );
+		if ( '' === $cur ) {
+			// Polylang has not chosen the language yet (early hooks): answer, but do not remember.
+			if ( wp_doing_ajax() && isset( $_COOKIE['pll_language'] ) ) { // phpcs:ignore
+				$c = sanitize_key( wp_unslash( $_COOKIE['pll_language'] ) ); // phpcs:ignore
+				return in_array( $c, $known, true ) ? $c : 'tr';
+			}
+			return 'tr';
+		}
+		$lang = in_array( $cur, $known, true ) ? $cur : 'tr';
+		return $lang;
+	}
+	$lang = substr( determine_locale(), 0, 2 );
 	if ( ! in_array( $lang, $known, true ) ) {
 		$lang = 'tr';
 	}
@@ -118,6 +125,7 @@ require_once REYON_MODERN_DIR . 'includes/noepi.php';
 require_once REYON_MODERN_DIR . 'includes/integrations.php';
 require_once REYON_MODERN_DIR . 'includes/marketing.php';
 require_once REYON_MODERN_DIR . 'includes/warm.php';
+require_once REYON_MODERN_DIR . 'includes/multilang.php';
 register_deactivation_hook( __FILE__, function () {
 	wp_clear_scheduled_hook( 'reyon_modern_midnight' );
 } );
@@ -152,7 +160,7 @@ function reyon_modern_assets() {
 function reyon_modern_js_config() {
 	$lang = reyon_modern_lang();
 	return array(
-		'ajax'      => admin_url( 'admin-ajax.php' ),
+		'ajax'      => function_exists( 'pll_current_language' ) && pll_current_language() ? add_query_arg( 'lang', pll_current_language(), admin_url( 'admin-ajax.php' ) ) : admin_url( 'admin-ajax.php' ),
 		'nonce'     => wp_create_nonce( 'reyon_modern' ),
 		'lang'      => $lang,
 		'dir'       => 'ar' === $lang ? 'rtl' : 'ltr',

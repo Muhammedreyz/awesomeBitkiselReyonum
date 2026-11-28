@@ -208,6 +208,9 @@ function reyon_modern_handle_tools() {
 	$pct3 = isset( $_POST['pct3'] ) ? (float) $_POST['pct3'] : 8;
 	$pct6 = isset( $_POST['pct6'] ) ? (float) $_POST['pct6'] : 15;
 	switch ( $do ) {
+		case 'langs':
+			$log = reyon_modern_setup_languages();
+			break;
 		case 'cats':
 			$log = reyon_modern_run_categories();
 			break;
@@ -247,6 +250,8 @@ function reyon_modern_tools_panel() {
 	?>
 	<h2>Kategoriler</h2>
 	<p>Ürünleri dört net kategoriye ayırır: <strong>Macunlar (240 g), Avantajlı Paketler, Küçük Boy (43 g), Tek Kullanımlık Stick</strong>. Her dilde oluşturulur, ürünler seri ve paket bilgisine göre yerleşir. Boş kalan eski kategoriler mağazaya yönlenir. Hindistan cevizi yağı taslağa alınır.</p>
+	<h3>Diller</h3><p>Polylang kurulu ve etkinken: Türkçe + English, Русский, العربية dillerini ekler, ürün ve sayfa çevirilerini oluşturur. Tekrar çalıştırılabilir (var olan çevirileri günceller).</p>
+	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-bottom:12px"><input type="hidden" name="action" value="reyon_modern_tools"><input type="hidden" name="do" value="langs"><?php wp_nonce_field( 'reyon_modern_tools' ); ?><?php submit_button( 'Dilleri kur', 'secondary', 'submit', false ); ?></form>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>"><input type="hidden" name="action" value="reyon_modern_tools"><input type="hidden" name="do" value="cats"><?php wp_nonce_field( 'reyon_modern_tools' ); ?><?php submit_button( 'Kategorileri düzenle', 'secondary', 'submit', false ); ?></form>
 
 	<h2>SEO metinleri (Türkçe)</h2>
