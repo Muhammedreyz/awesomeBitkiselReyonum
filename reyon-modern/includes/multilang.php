@@ -23,7 +23,7 @@ function reyon_modern_extra_langs() {
 }
 
 /* ---------- WooCommerce pages follow the current language ---------- */
-foreach ( array( 'shop', 'cart', 'checkout', 'myaccount', 'terms' ) as $reyon_pg ) {
+foreach ( array( 'cart', 'checkout', 'myaccount', 'terms' ) as $reyon_pg ) {
 	add_filter( 'woocommerce_get_' . $reyon_pg . '_page_id', 'reyon_modern_pll_page_id' );
 }
 function reyon_modern_pll_page_id( $id ) {
@@ -37,6 +37,18 @@ function reyon_modern_pll_page_id( $id ) {
 		}
 	}
 	return $id;
+}
+
+/* The shop is the product archive: Polylang gives it /en/shop/, /ru/shop/... */
+add_filter( 'woocommerce_get_shop_page_permalink', 'reyon_modern_pll_shop_link' );
+function reyon_modern_pll_shop_link( $link ) {
+	if ( function_exists( 'pll_current_language' ) && function_exists( 'pll_default_language' ) && pll_current_language() && pll_current_language() !== pll_default_language() ) {
+		$archive = get_post_type_archive_link( 'product' );
+		if ( $archive ) {
+			return $archive;
+		}
+	}
+	return $link;
 }
 
 /* Prices, stock, photos and the product line are copied to translations and kept in sync. */
@@ -184,7 +196,6 @@ function reyon_modern_setup_languages() {
 	// 4. Pages: home + WooCommerce pages.
 	$pages = array(
 		'front'     => array( (int) get_option( 'page_on_front' ), '[reyon_home]', array( 'en' => 'Home', 'ru' => 'Главная', 'ar' => 'الرئيسية' ) ),
-		'shop'      => array( wc_get_page_id( 'shop' ), '', array( 'en' => 'Shop', 'ru' => 'Магазин', 'ar' => 'المتجر' ) ),
 		'cart'      => array( wc_get_page_id( 'cart' ), '[woocommerce_cart]', array( 'en' => 'Cart', 'ru' => 'Корзина', 'ar' => 'السلة' ) ),
 		'checkout'  => array( wc_get_page_id( 'checkout' ), '[woocommerce_checkout]', array( 'en' => 'Checkout', 'ru' => 'Оформление заказа', 'ar' => 'الدفع' ) ),
 		'myaccount' => array( wc_get_page_id( 'myaccount' ), '[woocommerce_my_account]', array( 'en' => 'My account', 'ru' => 'Мой аккаунт', 'ar' => 'حسابي' ) ),
@@ -306,4 +317,15 @@ function reyon_modern_pll_wc_ajax( $url, $request ) {
 		return $url;
 	}
 	return preg_replace( '#^(https?://[^/]+)?/\?#', '$1/' . $lang . '/?', $url, 1 );
+}
+
+/* Payment method names come from WooCommerce settings (Turkish); show them in the visitor's language. */
+add_filter( 'woocommerce_gateway_title', 'reyon_modern_pll_gateway_title', 20, 2 );
+function reyon_modern_pll_gateway_title( $title, $id = '' ) {
+	$lang = function_exists( 'reyon_modern_lang' ) ? reyon_modern_lang() : 'tr';
+	$map  = array(
+		'cod'    => array( 'en' => 'Pay on delivery', 'ru' => 'Оплата при получении', 'ar' => 'الدفع عند الاستلام', 'de' => 'Zahlung bei Lieferung', 'kk' => 'Жеткізгенде төлеу' ),
+		'weepay' => array( 'en' => 'Pay online by card', 'ru' => 'Онлайн-оплата картой', 'ar' => 'الدفع بالبطاقة عبر الإنترنت', 'de' => 'Online mit Karte zahlen', 'kk' => 'Картамен онлайн төлеу' ),
+	);
+	return 'tr' !== $lang && isset( $map[ $id ][ $lang ] ) ? $map[ $id ][ $lang ] : $title;
 }
